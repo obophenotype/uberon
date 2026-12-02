@@ -190028,6 +190028,41 @@ property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues
 created_by: ai4c-agent
 
 [Term]
+id: UBERON:1250001
+name: fetus
+def: "A late embryo of a eutherian mammal, existing from the completion of organogenesis until birth." [https://github.com/obophenotype/uberon/issues/3793]
+comment: Restricted to Eutheria, where 'fetus' is used consistently across species, with broadly similar criteria for its start (completion of organogenesis) and with birth as its end. The term is also used for marsupials, but there the start criteria differ, and birth occurs before the point at which embryogenesis would be considered complete in eutherians. The term does not apply to monotremes, because 'fetus' is only used for viviparous animals. 'Fetus' is sometimes used for other viviparous animals (e.g. some sharks and invertebrates), but this is a matter of terminology only and such structures are not covered by this class.
+synonym: "eutherian fetus" EXACT []
+xref: BTO:0000449
+xref: CALOHA:TS-0360
+xref: FMA:63919
+xref: MESH:D005333
+xref: NCIT:C13235
+xref: SCTID:83418008
+xref: UMLS:C0015965 {source="ncithesaurus:Fetus"}
+intersection_of: UBERON:0000323 ! late embryo
+intersection_of: existence_starts_and_ends_during UBERON:1250002 ! fetal stage
+intersection_of: in_taxon NCBITaxon:9347 ! Eutheria
+relationship: dc-contributor https://orcid.org/0000-0002-7073-9172 ! David Osumi-Sutherland
+property_value: dcterms-date "2026-10-21T13:04:51Z" xsd:dateTime
+property_value: external_definition "Fetal structure, which is a developmental form of a vertebrate animal at any given time point from 8 weeks of gestation to birth (or hatching). Examples: There is only one fetus[FMA:63919]." xsd:string {source="FMA:63919"}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3793" xsd:anyURI
+created_by: ai4c-agent
+
+[Term]
+id: UBERON:1250002
+name: fetal stage
+def: "A late embryonic stage of a eutherian mammal, extending from the completion of organogenesis until birth." [https://github.com/obophenotype/uberon/issues/3793]
+comment: Restricted to Eutheria, where 'fetal stage' is used consistently across species, with broadly similar criteria for its start (completion of organogenesis) and with birth as its end. The term is also used for marsupials, but there the start criteria differ, and birth occurs before the point at which embryogenesis would be considered complete in eutherians. The term does not apply to monotremes, because 'fetal stage' is only used for viviparous animals. 'Fetal stage' is sometimes used for other viviparous animals (e.g. some sharks and invertebrates), but this is a matter of terminology only and such stages are not covered by this class.
+synonym: "eutherian fetal stage" EXACT []
+intersection_of: UBERON:0007220 ! late embryonic stage
+intersection_of: in_taxon NCBITaxon:9347 ! Eutheria
+relationship: dc-contributor https://orcid.org/0000-0002-7073-9172 ! David Osumi-Sutherland
+property_value: dcterms-date "2026-10-21T13:04:51Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3793" xsd:anyURI
+created_by: ai4c-agent
+
+[Term]
 id: UBERON:1500000
 name: scapular blade
 def: "Enlarged and broad extension of the scapula distal to the glenoid region that conforms to the contour of the ribs. Origin for the major shoulder muscles including the deltoid group." [PHENOSCAPE]
@@ -225934,41 +225969,6 @@ relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
 property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
 property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
 created_by: dragon-ai-agent
-
-[Term]
-id: UBERON:9900000
-name: fetus
-def: "A late embryo of a eutherian mammal, existing from the completion of organogenesis until birth." [https://github.com/obophenotype/uberon/issues/3793]
-comment: Restricted to Eutheria, where 'fetus' is used consistently across species, with broadly similar criteria for its start (completion of organogenesis) and with birth as its end. The term is also used for marsupials, but there the start criteria differ, and birth occurs before the point at which embryogenesis would be considered complete in eutherians. The term does not apply to monotremes, because 'fetus' is only used for viviparous animals. 'Fetus' is sometimes used for other viviparous animals (e.g. some sharks and invertebrates), but this is a matter of terminology only and such structures are not covered by this class.
-synonym: "eutherian fetus" EXACT []
-xref: BTO:0000449
-xref: CALOHA:TS-0360
-xref: FMA:63919
-xref: MESH:D005333
-xref: NCIT:C13235
-xref: SCTID:83418008
-xref: UMLS:C0015965 {source="ncithesaurus:Fetus"}
-intersection_of: UBERON:0000323 ! late embryo
-intersection_of: existence_starts_and_ends_during UBERON:9900001 ! fetal stage
-intersection_of: in_taxon NCBITaxon:9347 ! Eutheria
-relationship: dc-contributor https://orcid.org/0000-0002-7073-9172 ! David Osumi-Sutherland
-property_value: dcterms-date "2026-10-21T13:04:51Z" xsd:dateTime
-property_value: external_definition "Fetal structure, which is a developmental form of a vertebrate animal at any given time point from 8 weeks of gestation to birth (or hatching). Examples: There is only one fetus[FMA:63919]." xsd:string {source="FMA:63919"}
-property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3793" xsd:anyURI
-created_by: ai4c-agent
-
-[Term]
-id: UBERON:9900001
-name: fetal stage
-def: "A late embryonic stage of a eutherian mammal, extending from the completion of organogenesis until birth." [https://github.com/obophenotype/uberon/issues/3793]
-comment: Restricted to Eutheria, where 'fetal stage' is used consistently across species, with broadly similar criteria for its start (completion of organogenesis) and with birth as its end. The term is also used for marsupials, but there the start criteria differ, and birth occurs before the point at which embryogenesis would be considered complete in eutherians. The term does not apply to monotremes, because 'fetal stage' is only used for viviparous animals. 'Fetal stage' is sometimes used for other viviparous animals (e.g. some sharks and invertebrates), but this is a matter of terminology only and such stages are not covered by this class.
-synonym: "eutherian fetal stage" EXACT []
-intersection_of: UBERON:0007220 ! late embryonic stage
-intersection_of: in_taxon NCBITaxon:9347 ! Eutheria
-relationship: dc-contributor https://orcid.org/0000-0002-7073-9172 ! David Osumi-Sutherland
-property_value: dcterms-date "2026-10-21T13:04:51Z" xsd:dateTime
-property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3793" xsd:anyURI
-created_by: ai4c-agent
 
 [Typedef]
 id: aboral_to
