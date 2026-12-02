@@ -267,7 +267,11 @@ jobs:
         env:
           ASTA_API_KEY: ${{ secrets.ASTA_API_KEY }}
         with:
-          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          # Auth: the ANTHROPIC_API_KEY secret, when present, is used exclusively
+          # (pay-per-use); delete it to return to CLAUDE_CODE_OAUTH_TOKEN (Claude
+          # subscription). Same convention as geneontology/go-ontology.
+          anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
+          claude_code_oauth_token: ${{ secrets.ANTHROPIC_API_KEY == '' && secrets.CLAUDE_CODE_OAUTH_TOKEN || '' }}
           github_token: ${{ github.token }}
           # true for issue_comment forces claude-code-action's "tag" mode
           # (an interactive @mention responder, with its own scaffolding our
