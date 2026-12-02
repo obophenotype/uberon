@@ -152874,14 +152874,15 @@ intersection_of: has_quality PATO:0000608 ! closed
 [Term]
 id: UBERON:0012468
 name: anal tooth
-def: "Triangular calcified papillae (often five) placed radially around the anus of some Holothuriidae." [http://species-identification.org/species.php?species_group=nasc&selected=definitie&menuentry=woordenlijst&record=Anal%20teeth, https://orcid.org/0000-0002-6601-2165, https://www.karger.com/Article/Pdf/142845]
+def: "A heavily calcified tube foot, typically one of five, placed radially around the anus of some Holothuriidae, such as Actinopyga." [doi:10.11646/zootaxa.1138.1.3, http://species-identification.org/species.php?species_group=nasc&selected=definitie&menuentry=woordenlijst&record=Anal%20teeth, https://orcid.org/0000-0002-6601-2165, https://www.karger.com/Article/Pdf/142845]
 synonym: "anal teeth" EXACT OMO:0003004 []
 synonym: "calcified anal papilla" RELATED []
 synonym: "cloacal tooth" RELATED []
 synonym: "perianal tooth" RELATED []
-intersection_of: UBERON:0003913 ! tooth-like structure
-intersection_of: part_of UBERON:0001353 ! anal region
-relationship: in_taxon NCBITaxon:7586 ! Echinodermata
+is_a: UBERON:0008247 ! tube foot
+relationship: in_taxon NCBITaxon:7705 ! Holothuroidea
+relationship: part_of UBERON:0001353 ! anal region
+property_value: terminology_notes "Despite the name, anal teeth are calcified terminal tube feet (doi:10.11646/zootaxa.1138.1.3), not tooth-like structures of the mouth or pharynx, and they play no part in feeding. They are therefore not classified under 'tooth-like structure'." xsd:string
 
 [Term]
 id: UBERON:0012469
@@ -190026,6 +190027,20 @@ relationship: never_in_taxon NCBITaxon:7701 {source="PMID:28263876"}
 property_value: dcterms-date "2026-10-14T10:58:02Z" xsd:dateTime
 property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3774" xsd:anyURI
 property_value: terminology_notes "Labelled 'respiratory tree (Holothuroidea)' rather than 'respiratory tree', and 'respiratory tree' is deliberately not recorded as a synonym, because that phrase is widely used for the branching airways of the vertebrate lung (the tracheobronchial tree) and would otherwise attract vertebrate annotations to this class." xsd:string
+
+[Term]
+id: UBERON:1250000
+name: cortical hem
+def: "A transient embryonic neuroepithelial signaling center of the dorsal telencephalic midline, forming a narrow wedge-shaped strip at the medial edge of each cerebral hemisphere between the hippocampal/cortical neuroepithelium laterally and the telencephalic choroid plexus medially. The cortical hem secretes multiple WNT and BMP morphogens, acts as the embryonic organizer of the hippocampus, and is a major source of Reelin-positive Cajal-Retzius neurons that migrate tangentially into the cortical marginal zone. It is present during early embryonic stages (approximately E10.5-E14.5 in mouse; Carnegie stages 16-19 and up to around 8 gestational weeks in human) and regresses as development proceeds, giving way in mammals to the fimbria." [PMID:18202285, PMID:24948604, PMID:9584130]
+synonym: "hippocampal organizer" RELATED [PMID:18202285]
+xref: EMAPA:38142
+xref: Wikidata:Q109361923
+is_a: UBERON:0002616 ! regional part of brain
+relationship: dc-contributor https://orcid.org/0000-0002-7073-9172 ! David Osumi-Sutherland
+relationship: part_of UBERON:0000203 ! pallium
+property_value: dcterms-date "2026-10-13T16:15:39Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3787" xsd:anyURI
+created_by: ai4c-agent
 
 [Term]
 id: UBERON:1500000
