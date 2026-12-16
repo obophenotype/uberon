@@ -7382,7 +7382,7 @@ property_value: homology_notes "A basal lamina is certainly present in Bilateria
 [Term]
 id: UBERON:0000483
 name: epithelium
-def: "Portion of tissue, that consists of one or more layers of epithelial cells connected to each other by cell junctions and which is underlain by a basal lamina. Examples: simple squamous epithelium, glandular cuboidal epithelium, transitional epithelium, myoepithelium[CARO]." [http://orcid.org/0000-0001-9114-8737, Wikipedia:Epithelium]
+def: "Portion of tissue, that consists of one or more layers of epithelial cells connected to each other by cell junctions and which is usually underlain by a basal lamina. Examples: simple squamous epithelium, glandular cuboidal epithelium, transitional epithelium, myoepithelium[CARO]." [http://orcid.org/0000-0001-9114-8737, Wikipedia:Epithelium]
 comment: Editor note: surface epithelium may contain non-epithelial cells, such as melanocytes, lymphocytes and dendritic cells, within the sheet of epithelial cells. Do we consider these part of the epithelium, or located-in it?
 subset: pheno_slim
 subset: uberon_slim
@@ -7416,8 +7416,8 @@ intersection_of: composed_primarily_of CL:0000066 ! epithelial cell
 union_of: UBERON:0000486 ! multilaminar epithelium
 union_of: UBERON:0000490 ! unilaminar epithelium
 relationship: has_part GO:0005911 ! cell-cell junction
-relationship: has_part UBERON:0005769 ! basement membrane of epithelium
 relationship: in_taxon NCBITaxon:33208 {source="http://palaeos.com/metazoa/porifera/homoscleromorpha.html"} ! Metazoa
+property_value: curator_notes "Not every epithelium has a basement membrane (the ependyma has none), so there is no has_part axiom to basement membrane of epithelium here. See https://github.com/obophenotype/uberon/issues/3839." xsd:string
 property_value: depiction "https://upload.wikimedia.org/wikipedia/commons/8/8f/Illu_epithelium.jpg" xsd:anyURI
 property_value: has_relational_adjective "epithelial" xsd:string
 property_value: homology_notes "The two basic types of metazoan tissue are epithelial and connective. The simplest metazoans, and developmental stages of many primitive invertebrates, consist solely of these two layers. Thus, epithelial and connective tissues may be the primary (original) tissues of metazoans, and both are important in the functional organization of animals.[well established][VHOG]" xsd:string {date_retrieved="2012-09-17", external_class="VHOG:0000387", ontology="VHOG", source="ISBN:978-0030259821 Ruppert EE, Fox RS, Barnes RD, Invertebrate zoology: a functional evolutionary approach (2003) p.59", source="http://bgee.unil.ch/"}
