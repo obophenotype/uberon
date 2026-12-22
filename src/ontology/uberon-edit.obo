@@ -4614,22 +4614,10 @@ name: late embryo
 def: "An embryo that is at the late embryonic stage; this stage covers late steps of the embryogenesis with a fully formed embryo still developing before birth or egg hatching." [https://orcid.org/0000-0003-3308-6245]
 subset: efo_slim
 subset: pheno_slim
-synonym: "embryo late growth stage" RELATED [BTO:0000449]
-synonym: "embryo late stage" RELATED [BTO:0000449]
-synonym: "fetus" NARROW [BTO:0000449]
-xref: BTO:0000449
-xref: CALOHA:TS-0360
 xref: EFO:0001323
-xref: FMA:63919
 xref: GAID:552
-xref: MESH:D005333
-xref: NCIT:C13235
-xref: SCTID:83418008
-xref: UMLS:C0015965 {source="ncithesaurus:Fetus"}
 intersection_of: UBERON:0000922 ! embryo
 intersection_of: existence_starts_and_ends_during UBERON:0007220 ! late embryonic stage
-property_value: editor_note "TODO - check fetus/embryo. WP: An embryo is a multicellular diploid eukaryote in its earliest stage of development, from the time of first cell division until birth, hatching, or germination. In humans, it is called an embryo until about eight weeks after fertilization (i.e. ten weeks LMP), and from then it is instead called a fetus." xsd:string
-property_value: external_definition "Fetal structure, which is a developmental form of a vertebrate animal at any given time point from 8 weeks of gestation to birth (or hatching). Examples: There is only one fetus[FMA:63919]." xsd:string {source="FMA:63919"}
 
 [Term]
 id: UBERON:0000325
@@ -5898,7 +5886,6 @@ xref: SCTID:57300004
 is_a: UBERON:0001902 {source="BTO"} ! epithelium of small intestine
 intersection_of: UBERON:0000483 ! epithelium
 intersection_of: part_of UBERON:0002115 ! jejunum
-relationship: part_of UBERON:0008343 {source="FMA"} ! intestinal villus of jejunum
 
 [Term]
 id: UBERON:0000401
@@ -7395,7 +7382,7 @@ property_value: homology_notes "A basal lamina is certainly present in Bilateria
 [Term]
 id: UBERON:0000483
 name: epithelium
-def: "Portion of tissue, that consists of one or more layers of epithelial cells connected to each other by cell junctions and which is underlain by a basal lamina. Examples: simple squamous epithelium, glandular cuboidal epithelium, transitional epithelium, myoepithelium[CARO]." [http://orcid.org/0000-0001-9114-8737, Wikipedia:Epithelium]
+def: "Portion of tissue, that consists of one or more layers of epithelial cells connected to each other by cell junctions and which is usually underlain by a basal lamina. Examples: simple squamous epithelium, glandular cuboidal epithelium, transitional epithelium, myoepithelium [CARO]." [http://orcid.org/0000-0001-9114-8737, ISBN:0387949542, Wikipedia:Epithelium]
 comment: Editor note: surface epithelium may contain non-epithelial cells, such as melanocytes, lymphocytes and dendritic cells, within the sheet of epithelial cells. Do we consider these part of the epithelium, or located-in it?
 subset: pheno_slim
 subset: uberon_slim
@@ -7429,11 +7416,12 @@ intersection_of: composed_primarily_of CL:0000066 ! epithelial cell
 union_of: UBERON:0000486 ! multilaminar epithelium
 union_of: UBERON:0000490 ! unilaminar epithelium
 relationship: has_part GO:0005911 ! cell-cell junction
-relationship: has_part UBERON:0005769 ! basement membrane of epithelium
 relationship: in_taxon NCBITaxon:33208 {source="http://palaeos.com/metazoa/porifera/homoscleromorpha.html"} ! Metazoa
+property_value: curator_notes "Not every epithelium has a basement membrane (the ependyma has none), so there is no has_part axiom to basement membrane of epithelium here. See https://github.com/obophenotype/uberon/issues/3839." xsd:string
 property_value: depiction "https://upload.wikimedia.org/wikipedia/commons/8/8f/Illu_epithelium.jpg" xsd:anyURI
 property_value: has_relational_adjective "epithelial" xsd:string
 property_value: homology_notes "The two basic types of metazoan tissue are epithelial and connective. The simplest metazoans, and developmental stages of many primitive invertebrates, consist solely of these two layers. Thus, epithelial and connective tissues may be the primary (original) tissues of metazoans, and both are important in the functional organization of animals.[well established][VHOG]" xsd:string {date_retrieved="2012-09-17", external_class="VHOG:0000387", ontology="VHOG", source="ISBN:978-0030259821 Ruppert EE, Fox RS, Barnes RD, Invertebrate zoology: a functional evolutionary approach (2003) p.59", source="http://bgee.unil.ch/"}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3839" xsd:anyURI
 
 [Term]
 id: UBERON:0000484
@@ -9337,7 +9325,6 @@ xref: MIAA:0000086
 xref: TGMA:0000007
 xref: Wikipedia:Antenna_(biology)
 is_a: UBERON:0000026 {source="FBbt"} ! appendage
-relationship: has_quality PATO:0000402 {gci_relation="part_of", gci_filler="NCBITaxon:6657", source="Wikipedia"} ! branched
 relationship: in_lateral_side_of UBERON:0000033 ! head
 relationship: in_taxon NCBITaxon:6656 ! Arthropoda
 relationship: never_in_taxon NCBITaxon:6843 ! Chelicerata
@@ -12718,9 +12705,9 @@ relationship: has_part UBERON:0001751 ! dentine
 relationship: has_part UBERON:0001752 {gci_relation="part_of", gci_filler="NCBITaxon:9606"} ! enamel
 relationship: immediate_transformation_of UBERON:0008281 {source="cjm"} ! tooth bud
 relationship: in_lateral_side_of UBERON:0011595 {gci_relation="part_of", gci_filler="NCBITaxon:9606"} ! jaw region
-relationship: never_in_taxon NCBITaxon:189497 {source="Wikipedia"} ! Echidna
 relationship: never_in_taxon NCBITaxon:8782 ! Aves
 relationship: never_in_taxon NCBITaxon:9257 {source="PMID:10210685"} ! Ornithorhynchus
+relationship: never_in_taxon NCBITaxon:9259 {source="https://github.com/obophenotype/uberon/issues/3752"} ! Tachyglossidae
 relationship: never_in_taxon NCBITaxon:9761 ! Mysticeti
 relationship: part_of UBERON:0011595 {gci_relation="part_of", gci_filler="NCBITaxon:32523"} ! jaw region
 property_value: depiction "http://upload.wikimedia.org/wikipedia/commons/1/14/Teeth_by_David_Shankbone.jpg" xsd:anyURI
@@ -27783,11 +27770,13 @@ is_a: UBERON:0008193 {source="FMA"} ! pneumatized bone
 relationship: overlaps UBERON:0002241 {notes="petrosal"} ! chondrocranium
 relationship: overlaps UBERON:0003113 {notes="squamosal plus angular", notes="temporal series"} ! dermatocranium
 relationship: overlaps UBERON:0008895 {notes="styloid process"} ! splanchnocranium
+relationship: part_of UBERON:0001703 ! neurocranium
 property_value: depiction "http://upload.wikimedia.org/wikipedia/commons/6/66/Illu_cranial_bones2.jpg" xsd:anyURI
 property_value: external_ontology_notes "Note the Temporal bone is not explicitly categorized to a part of the cranium in FMA" xsd:string {external_ontology="FMA"}
 property_value: structure_notes "The temporal bone consists of four parts: * Squama temporalis * Mastoid portion * Petrous portion (Petrosal ridge) * Tympanic part[WP]." xsd:string {source="[WP]"}
 property_value: taxon_notes "fusion of squamosal + angular (tympanic annulus) [derm.] + petrosal (prootic + opisthotic)" xsd:string {source="chond."}
 property_value: taxon_notes "In many mammals, as in humans, the petrosal, ectotympanic and squamosal bones synostose to form the temporal bone + styloid process" xsd:string
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3791" xsd:anyURI
 
 [Term]
 id: UBERON:0001679
@@ -30584,7 +30573,7 @@ is_a: UBERON:0004923 {source="FMA"} ! organ component layer
 relationship: has_part UBERON:0001769 ! iris
 relationship: has_part UBERON:0001775 ! ciliary body
 relationship: has_part UBERON:0001776 ! optic choroid
-relationship: part_of UBERON:0000019 ! camera-type eye
+relationship: part_of UBERON:0010230 ! eyeball of camera-type eye
 relationship: present_in_taxon NCBITaxon:7955 {source="DOI:10.1177/0192623311409597"} ! Danio rerio
 property_value: depiction "http://upload.wikimedia.org/wikipedia/commons/e/eb/Gray869.png" xsd:anyURI
 property_value: editor_note "TODO - check child terms, isa vs partof. See also MA:0001284 ! tunica vasculosa plexus" xsd:string
@@ -42505,7 +42494,6 @@ synonym: "tegmental reticular nucleus, pontine gray" EXACT []
 xref: BAMS:RtTg
 xref: BAMS:TRN
 xref: BIRNLEX:882
-xref: DHBA:12414
 xref: DHBA:12497
 xref: EMAPA:35736
 xref: FMA:72471
@@ -46522,7 +46510,6 @@ xref: BAMS:AQ
 xref: BAMS:Aq
 xref: BIRNLEX:1261
 xref: BM:MB-AQ
-xref: DHBA:10651
 xref: DHBA:12369
 xref: DMBA:126651722
 xref: EFO:0003501
@@ -46922,7 +46909,7 @@ xref: UMLS:C0022445 {source="ncithesaurus:Juxtaglomerular_Apparatus"}
 xref: Wikipedia:Juxtaglomerular_apparatus
 is_a: UBERON:0000061 ! anatomical structure
 relationship: capable_of GO:0003093 {source="GO"} ! regulation of glomerular filtration
-relationship: has_part CL:0000648 ! kidney granular cell
+relationship: has_part CL:0000648 ! juxtaglomerular granular cell
 relationship: has_part CL:0002173 ! extraglomerular mesangial cell
 relationship: has_part UBERON:0002335 ! macula densa
 relationship: part_of UBERON:0001225 {source="MA"} ! cortex of kidney
@@ -47978,7 +47965,7 @@ xref: XAO:0000042
 xref: ZFA:0001120
 is_a: UBERON:0000923 ! germ layer
 relationship: develops_from UBERON:0000924 {source="https://github.com/obophenotype/uberon/wiki/The-neural-crest"} ! ectoderm
-relationship: has_part CL:0000133 ! neurectodermal cell
+relationship: has_part CL:0000133 ! neuroectodermal cell
 property_value: has_relational_adjective "neurectodermal" xsd:string
 property_value: homology_notes "(...) the ability of ectoderm to produce neuronal cells is a general metazoan feature.[well established][VHOG]" xsd:string {date_retrieved="2012-09-17", external_class="VHOG:0000150", ontology="VHOG", source="DOI:10.1046/j.1469-7580.2001.19910133.x Graham A. The development and evolution of the pharyngeal arches. J Anat (2001)", source="http://bgee.unil.ch/"}
 property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3682" xsd:string
@@ -56249,7 +56236,6 @@ xref: BAMS:PAM
 xref: BAMS:SLG
 xref: BIRNLEX:1291
 xref: BM:Tel-Cx-PAM
-xref: DHBA:10373
 xref: DHBA:12169
 xref: FMA:62485
 xref: neuronames:166 {source="BIRNLEX:1291"}
@@ -57978,7 +57964,6 @@ xref: BAMS:ls
 xref: BIRNLEX:1487
 xref: BM:Tel-Cx-LS
 xref: DHBA:10621
-xref: DHBA:12110
 xref: FMA:77801
 xref: HBA:9402
 xref: NCIT:C32615
@@ -61644,6 +61629,7 @@ xref: BAMS:ACOP
 xref: BAMS:PCo
 xref: BIRNLEX:2700
 xref: BTO:0002703
+xref: DHBA:10373
 xref: EMAPA:35254
 xref: EV:0100193
 xref: FMA:61862
@@ -62686,6 +62672,7 @@ synonym: "columna fornicis anterior" EXACT OMO:0003011 [FMA:61966, FMA:TA]
 synonym: "fornix, crus anterius" EXACT OMO:0003011 [FMA:61966, FMA:TA]
 xref: BAMS:afx
 xref: BIRNLEX:731
+xref: DHBA:10577
 xref: FMA:61966
 xref: HBA:9251
 xref: neuronames:269
@@ -90088,7 +90075,6 @@ synonym: "fornix body" EXACT [FMA:61968]
 xref: BAMS:bfx
 xref: BAMS:fx
 xref: BIRNLEX:739
-xref: DHBA:10577
 xref: DHBA:10578
 xref: FMA:61968
 xref: HBA:9252
@@ -107478,7 +107464,7 @@ xref: EMAPA:36557
 xref: MA:0002577
 xref: Wikipedia:Pre-botzinger_complex
 is_a: UBERON:0034922 ! cell cluster
-relationship: composed_primarily_of CL:0000099 ! interneuron
+relationship: composed_primarily_of CL:0000099 ! interneuron (sensu lato)
 relationship: continuous_with UBERON:0000011 ! parasympathetic nervous system
 relationship: in_taxon NCBITaxon:40674 {source="Wikipedia"} ! Mammalia
 relationship: part_of UBERON:0001896 ! medulla oblongata
@@ -113316,9 +113302,9 @@ relationship: capable_of GO:0050973 ! detection of mechanical stimulus involved 
 relationship: dubious_for_taxon NCBITaxon:110815 {source="Wikipedia"} ! Xenoturbella
 relationship: never_in_taxon NCBITaxon:7742 ! Vertebrata <vertebrates>
 relationship: present_in_taxon NCBITaxon:147099 {source="Wikipedia:Acoelomorpha"} ! Acoelomorpha
+relationship: present_in_taxon NCBITaxon:197562 ! Pancrustacea
 relationship: present_in_taxon NCBITaxon:6073 ! Cnidaria
 relationship: present_in_taxon NCBITaxon:6544 ! Bivalvia
-relationship: present_in_taxon NCBITaxon:6657
 relationship: present_in_taxon NCBITaxon:7586 ! Echinodermata
 property_value: depiction "http://upload.wikimedia.org/wikipedia/commons/7/7e/Statocyst.jpg" xsd:anyURI
 
@@ -119427,9 +119413,6 @@ def: "An embryo stage that covers late steps of the embryogenesis with a fully f
 synonym: "embryo late (growth) stage" EXACT [MIAA:0000399]
 synonym: "embryo late growth stage" RELATED [BTO:0000449]
 synonym: "embryo late stage" RELATED [BTO:0000449]
-synonym: "fetal stage" NARROW SENSU [https://orcid.org/0000-0002-6601-2165]
-synonym: "fetus" NARROW [MIAA:0000399]
-synonym: "fetus stage" NARROW SENSU [https://orcid.org/0000-0002-6601-2165]
 xref: EV:0300011
 xref: EVM:2990031
 xref: FBdv:00005333
@@ -119457,8 +119440,8 @@ synonym: "neonatal stage" EXACT [OBOL:automatic]
 synonym: "nestling stage" NARROW SENSU [https://orcid.org/0000-0002-6601-2165]
 synonym: "newborn stage" RELATED [https://orcid.org/0000-0002-6601-2165]
 synonym: "pouch stage" NARROW SENSU [NCBITaxon:9263]
-synonym: "puggle" NARROW SENSU [NCBITaxon:189497]
-synonym: "puggle stage" NARROW SENSU [NCBITaxon:189497]
+synonym: "puggle" NARROW SENSU [NCBITaxon:9259]
+synonym: "puggle stage" NARROW SENSU [NCBITaxon:9259]
 xref: BTO:0001762
 xref: EV:0300037
 xref: http://neurolex.org/wiki/Category\:Infant_organism
@@ -125209,7 +125192,6 @@ xref: MA:0003217
 xref: SCTID:47046000
 intersection_of: UBERON:0000483 ! epithelium
 intersection_of: part_of UBERON:0002116 ! ileum
-relationship: part_of UBERON:0008344 {source="FMA"} ! intestinal villus of ileum
 
 [Term]
 id: UBERON:0008346
@@ -125223,7 +125205,6 @@ xref: MA:0003208
 xref: SCTID:66036002
 intersection_of: UBERON:0000483 ! epithelium
 intersection_of: part_of UBERON:0002114 ! duodenum
-relationship: part_of UBERON:0008342 {source="FMA"} ! intestinal villus of duodenum
 
 [Term]
 id: UBERON:0008367
@@ -127470,7 +127451,7 @@ property_value: editor_note "check synonyms - re footpad" xsd:string
 id: UBERON:0008839
 name: palmar pad
 def: "An autopod pad that is in the metacarpal region." [https://orcid.org/0000-0002-6601-2165]
-synonym: "hind foot pad" RELATED []
+synonym: "fore foot pad" RELATED []
 synonym: "metacarpal foot pad" RELATED []
 synonym: "metacarpal pad" RELATED []
 synonym: "palmar pads" RELATED OMO:0003004 [EMAPA:18489]
@@ -127485,7 +127466,7 @@ property_value: external_ontology_notes "the EMAPA term refers to the plural" xs
 id: UBERON:0008840
 name: plantar pad
 def: "An autopod pad that is in the metatarsal region." [https://orcid.org/0000-0002-6601-2165]
-synonym: "fore foot pad" RELATED []
+synonym: "hind foot pad" RELATED []
 synonym: "metatarsal foot pad" RELATED []
 synonym: "metatarsal pad" RELATED []
 synonym: "plantar pads" RELATED OMO:0003004 [EMAPA:18507]
@@ -134355,7 +134336,8 @@ def: "Excretory gland situated in the basal article of the antennal peduncle. It
 synonym: "green gland" EXACT []
 xref: BTO:0000075
 is_a: UBERON:0009962 {source="BTO"} ! excretory gland
-relationship: in_taxon NCBITaxon:6657
+relationship: in_taxon NCBITaxon:197562 ! Pancrustacea
+relationship: never_in_taxon NCBITaxon:6960 ! Hexapoda
 property_value: editor_note "cede this term to Arthropod AO" xsd:string
 property_value: editor_note "consider also classifying this as a renal tubule - or separate terms for coiled/nephridial canal" xsd:string
 
@@ -134364,7 +134346,8 @@ id: UBERON:0009964
 name: crustacean maxillary gland
 def: "Excretory organ in maxillary segment with duct opening on maxilla." [http://crustacea.nhm.org/glossary/define.html]
 is_a: UBERON:0009962 {source="BTO"} ! excretory gland
-relationship: in_taxon NCBITaxon:6657
+relationship: in_taxon NCBITaxon:197562 ! Pancrustacea
+relationship: never_in_taxon NCBITaxon:6960 ! Hexapoda
 property_value: editor_note "cede this term to Arthropod AO" xsd:string
 property_value: taxon_notes "consider generalizing to include millipedes, centipedes. Function: Two different excretory organs are found among crustaceans: the antennal gland and the maxillary gland. Both have the same basic structure: an end sac and a convoluted duct that may expand into a bladder before opening to the outside. In most adult crustaceans only one or the other gland functions. The functional gland may change during the life cycle. Terminology note: http://crustacea.nhm.org/glossary/define.html?termID=327 suggests green gland as the generic term and antennal as the decapoda term" xsd:string
 
@@ -137336,8 +137319,8 @@ xref: Wikipedia:Hepatopancreas
 is_a: UBERON:0006925 {source="BTO"} ! digestive system gland
 relationship: in_taxon NCBITaxon:33317 ! Protostomia
 relationship: part_of UBERON:0001045 {source="BTO"} ! midgut
+relationship: present_in_taxon NCBITaxon:197562 ! Pancrustacea
 relationship: present_in_taxon NCBITaxon:6447 ! Mollusca
-relationship: present_in_taxon NCBITaxon:6657
 
 [Term]
 id: UBERON:0010265
@@ -137354,7 +137337,8 @@ synonym: "crustacean digestive gland" RELATED []
 synonym: "midgut gland" RELATED [BTO:0000597]
 is_a: UBERON:0010264 ! hepatopancreas
 relationship: has_part CL:0000387 {source="PMID:18025161"} ! hemocyte (sensu Arthropoda)
-relationship: in_taxon NCBITaxon:6657
+relationship: in_taxon NCBITaxon:197562 ! Pancrustacea
+relationship: never_in_taxon NCBITaxon:6960 ! Hexapoda
 relationship: part_of UBERON:0002405 {source="PMID:18025161"} ! immune system
 property_value: editor_note "this term should be ceded to the arthropod anatomy ontology" xsd:string
 
@@ -152876,14 +152860,15 @@ intersection_of: has_quality PATO:0000608 ! closed
 [Term]
 id: UBERON:0012468
 name: anal tooth
-def: "Triangular calcified papillae (often five) placed radially around the anus of some Holothuriidae." [http://species-identification.org/species.php?species_group=nasc&selected=definitie&menuentry=woordenlijst&record=Anal%20teeth, https://orcid.org/0000-0002-6601-2165, https://www.karger.com/Article/Pdf/142845]
+def: "A heavily calcified tube foot, typically one of five, placed radially around the anus of some Holothuriidae, such as Actinopyga." [doi:10.11646/zootaxa.1138.1.3, http://species-identification.org/species.php?species_group=nasc&selected=definitie&menuentry=woordenlijst&record=Anal%20teeth, https://orcid.org/0000-0002-6601-2165, https://www.karger.com/Article/Pdf/142845]
 synonym: "anal teeth" EXACT OMO:0003004 []
 synonym: "calcified anal papilla" RELATED []
 synonym: "cloacal tooth" RELATED []
 synonym: "perianal tooth" RELATED []
-intersection_of: UBERON:0003913 ! tooth-like structure
-intersection_of: part_of UBERON:0001353 ! anal region
-relationship: in_taxon NCBITaxon:7586 ! Echinodermata
+is_a: UBERON:0008247 ! tube foot
+relationship: in_taxon NCBITaxon:7705 ! Holothuroidea
+relationship: part_of UBERON:0001353 ! anal region
+property_value: terminology_notes "Despite the name, anal teeth are calcified terminal tube feet (doi:10.11646/zootaxa.1138.1.3), not tooth-like structures of the mouth or pharynx, and they play no part in feeding. They are therefore not classified under 'tooth-like structure'." xsd:string
 
 [Term]
 id: UBERON:0012469
@@ -156020,7 +156005,6 @@ synonym: "retrosplenial cortex" RELATED [BTO:0003977, Wikipedia:Retrosplenial_re
 xref: BAMS:RSP
 xref: BTO:0003977
 xref: DHBA:10324
-xref: DHBA:266441669
 xref: DMBA:16093
 xref: MBA:254
 xref: neuronames:2436
@@ -156165,7 +156149,6 @@ synonym: "sulcus rectus" RELATED OMO:0003011 [NeuroNames:76]
 synonym: "sulcus rectus (Krieg)" RELATED OMO:0003011 [NeuroNames:76]
 xref: BAMS:ros
 xref: BIRNLEX:1741
-xref: DHBA:146034836
 xref: FMA:68607
 xref: neuronames:76 {source="BIRNLEX:1741"}
 xref: UMLS:C1272532 {source="BIRNLEX:1741"}
@@ -162768,7 +162751,8 @@ name: zoea stage
 def: "A crustacean larval stage characterised by the use of the thoracic appendages for swimming." [Wikipedia:Crustacean_larvae#Zoea]
 synonym: "zoea" RELATED []
 is_a: UBERON:0000105 ! life cycle stage
-relationship: in_taxon NCBITaxon:6657
+relationship: in_taxon NCBITaxon:197562 ! Pancrustacea
+relationship: never_in_taxon NCBITaxon:6960 ! Hexapoda
 relationship: part_of UBERON:0018378 ! crustacean larval stage
 relationship: preceded_by UBERON:0014406 ! nauplius stage
 
@@ -162810,7 +162794,8 @@ name: glaucothoe stage
 def: "A developmental stage in a hermit crab that has completed the swimming larval stages." [http://www.encyclo.co.uk/define/Copepodite]
 synonym: "glaucothoe" RELATED []
 is_a: UBERON:0000105 ! life cycle stage
-relationship: in_taxon NCBITaxon:6657
+relationship: in_taxon NCBITaxon:197562 ! Pancrustacea
+relationship: never_in_taxon NCBITaxon:6960 ! Hexapoda
 relationship: part_of UBERON:0018378 ! crustacean larval stage
 
 [Term]
@@ -165042,7 +165027,8 @@ synonym: "four-partite eye" NARROW [PMID:21062451]
 synonym: "three-partite eye" NARROW [PMID:21062451]
 is_a: UBERON:0000970 ! eye
 relationship: has_part UBERON:0003211 ! median eye
-relationship: in_taxon NCBITaxon:6657
+relationship: in_taxon NCBITaxon:197562 ! Pancrustacea
+relationship: never_in_taxon NCBITaxon:6960 ! Hexapoda
 
 [Term]
 id: UBERON:0015171
@@ -171902,7 +171888,8 @@ id: UBERON:0018378
 name: crustacean larval stage
 def: "The larval stage of a crustacean, the stages of which are separated my moults. Typically this goes through a nauplius - zoea - post-larval cycle." [Wikipedia:Crustacean_larvae]
 is_a: UBERON:0000069 ! larval stage
-relationship: in_taxon NCBITaxon:6657
+relationship: in_taxon NCBITaxon:197562 ! Pancrustacea
+relationship: never_in_taxon NCBITaxon:6960 ! Hexapoda
 
 [Term]
 id: UBERON:0018379
@@ -172077,7 +172064,7 @@ intersection_of: part_of UBERON:0002397 ! maxilla
 [Term]
 id: UBERON:0018408
 name: infra-orbital nerve
-def: "A branch of the maxillary nerve that enters the infraorbital canal and innervates the lower eyelid, upper lip, the nasal vestibule, the upper incisors, canines, premolars, upper gums, lower eyelid and conjunctiva, and part of the nose." [http://medical-dictionary.thefreedictionary.com/infra-orbital+nerve, Wikipedia:Infraorbital_nerve]
+def: "A branch of the maxillary nerve that enters the infraorbital canal and innervates the lower eyelid and conjunctiva, the upper lip, the skin of the side of the nose, the upper incisors, canines and premolars, and the upper gums." [http://medical-dictionary.thefreedictionary.com/infra-orbital+nerve, Wikipedia:Infraorbital_nerve]
 synonym: "infra-orbital nerve" RELATED [Wikipedia:Infraorbital_nerve]
 synonym: "infraorbital nerve" EXACT [FMA:52978]
 synonym: "infraorbital portion" RELATED [Wikipedia:Infraorbital_nerve]
@@ -172086,10 +172073,11 @@ xref: SCTID:280360008
 xref: Wikipedia:Infraorbital_nerve
 intersection_of: UBERON:0001021 ! nerve
 intersection_of: branching_part_of UBERON:0000377 ! maxillary nerve
-intersection_of: innervates UBERON:0000402 ! nasal vestibule
 intersection_of: innervates UBERON:0001713 ! lower eyelid
 intersection_of: innervates UBERON:0001834 ! upper lip
 intersection_of: innervates UBERON:0011601 ! gingiva of upper jaw
+intersection_of: innervates UBERON:0015476 ! nose skin
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3836" xsd:anyURI
 
 [Term]
 id: UBERON:0018409
@@ -175133,24 +175121,38 @@ property_value: editor_note "check relationship to gyrus. See https://github.com
 [Term]
 id: UBERON:0022355
 name: basal layer of endometrium
-def: "The layer of endometrial epithelium adjacent to the uterine cavity." [Wikipedia:Endometrium#Histology]
+def: "The layer of the endometrium adjacent to the myometrium, comprising the basal portions of the uterine glands and the surrounding vascularized stroma, and supplied by the basal arteries. In menstruating species it is retained at menstruation and serves as the regenerative source from which the functional layer is restored; it harbours the epithelial and mesenchymal progenitor cell populations responsible for that regeneration." [PMID:26552890, PMID:37288662]
+synonym: "basalis layer" EXACT []
+synonym: "endometrial basal layer" EXACT []
 synonym: "pars basalis of endometrium" EXACT []
+synonym: "stratum basale endometrii" EXACT OMO:0003011 []
 synonym: "stratum basalis of endometrium" EXACT [FMA:86492]
 xref: FMA:86492
 xref: NCIT:C32189
-intersection_of: UBERON:0004811 ! endometrium epithelium
-intersection_of: adjacent_to UBERON:0013769 ! uterine lumen
+intersection_of: UBERON:0004923 ! organ component layer
+intersection_of: adjacent_to UBERON:0001296 ! myometrium
+intersection_of: part_of UBERON:0001295 ! endometrium
+relationship: dc-contributor https://orcid.org/0000-0003-2034-601X ! Maria C Keays
+property_value: depiction "https://upload.wikimedia.org/wikipedia/commons/8/87/Cells_of_the_uterus_in_different_menstrual_cycle_stages.png" xsd:anyURI {http://purl.org/dc/terms/license="https://creativecommons.org/licenses/by/4.0/", xref="PMID:42853913", comment="Figure 6 from \"Standardizing Cell Ontology terms for cross-study integration in the female reproductive tract\" (Ong et al (2026) Science Advances 12(41): eaef2358)."}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3803" xsd:anyURI
 
 [Term]
 id: UBERON:0022356
-name: outer layer of endometrium
-def: "The layer of endometrial epithelium adjacent to the myometrium." [Wikipedia:Endometrium#Histology]
-synonym: "functional layer of endometrium" EXACT [FMA:86493]
+name: functional layer of endometrium
+def: "The layer of the endometrium adjacent to the uterine lumen, comprising the luminal epithelium, the superficial portions of the uterine glands, and the surrounding vascularized stroma, and supplied by the spiral arterioles. It proliferates and differentiates across the ovarian cycle under the influence of oestrogen and progesterone, and is the site of embryo implantation and decidualization. In menstruating species it is shed at menstruation and regenerated from the basal layer in the following cycle." [PMID:25141152, PMID:26552890, PMID:37288662]
+synonym: "endometrial functional layer" EXACT []
+synonym: "functionalis layer" EXACT []
+synonym: "outer layer of endometrium" RELATED []
+synonym: "stratum functionale endometrii" EXACT OMO:0003011 []
 synonym: "stratum functionalis of endometrium" EXACT [FMA:86493]
 xref: FMA:86493
 xref: NCIT:C32642
-intersection_of: UBERON:0004811 ! endometrium epithelium
-intersection_of: adjacent_to UBERON:0001296 ! myometrium
+intersection_of: UBERON:0004923 ! organ component layer
+intersection_of: adjacent_to UBERON:0013769 ! uterine lumen
+intersection_of: part_of UBERON:0001295 ! endometrium
+relationship: dc-contributor https://orcid.org/0000-0003-2034-601X ! Maria C Keays
+property_value: depiction "https://upload.wikimedia.org/wikipedia/commons/8/87/Cells_of_the_uterus_in_different_menstrual_cycle_stages.png" xsd:anyURI {http://purl.org/dc/terms/license="https://creativecommons.org/licenses/by/4.0/", xref="PMID:42853913", comment="Figure 6 from \"Standardizing Cell Ontology terms for cross-study integration in the female reproductive tract\" (Ong et al (2026) Science Advances 12(41): eaef2358)."}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3803" xsd:anyURI
 
 [Term]
 id: UBERON:0022357
@@ -177421,6 +177423,7 @@ id: UBERON:0025763
 name: rostral sulcus
 synonym: "rostral sulcus" EXACT HUMAN_PREFERRED [BIRNLEX:1012]
 xref: BIRNLEX:1012
+xref: DHBA:146034836
 xref: UMLS:C0262327
 is_a: UBERON:0013118 ! sulcus of brain
 relationship: part_of UBERON:0016525 ! frontal lobe
@@ -180637,12 +180640,10 @@ def: "Agranular region of the insular cortex." [http://orcid.org/0000-0002-6601-
 synonym: "cortex insularis dysgranularis" RELATED OMO:0003011 [NeuroNames:1780]
 synonym: "dysgranular insula" RELATED [NeuroNames:1780]
 synonym: "dysgranular insular area" RELATED [NeuroNames:1780]
-synonym: "dysgranular insular cortex" EXACT [DHBA:10289]
 synonym: "dysgranular insular cortex" RELATED [NeuroNames:1780]
 synonym: "gustatory area" RELATED [NeuroNames:1780]
 synonym: "gustatory cortex" RELATED [NeuroNames:1780]
 xref: BTO:0004342
-xref: DHBA:10289
 xref: DHBA:10328
 xref: neuronames:1780
 is_a: UBERON:0002616 ! regional part of brain
@@ -189950,6 +189951,157 @@ relationship: part_of UBERON:0003902 ! retinal neural layer
 property_value: dcterms-date "2026-06-03T00:00:00Z" xsd:dateTime
 property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3729" xsd:anyURI
 created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:1200342
+name: bone marrow of skull
+def: "A bone marrow that is located within the bones of the skull. In mammals, skull bone marrow is haematopoietically active and communicates directly with the dura mater through osseous skull channels, which permit the exchange of cerebrospinal fluid, central nervous system-derived antigens and immune cells; it acts as a local reservoir of myeloid cells and B cells for the meninges and the central nervous system." [PMID:30150661, PMID:34083447, PMID:35301477, PMID:37996526, PMID:42618784]
+comment: Distinguished from other bone marrow sites (for example sternal, femoral, tibial or vertebral marrow) by its direct osseous connection to the dura mater. Reported to contain lymphoid structures with germinal-centre-like features that respond to central nervous system-derived antigens (PMID:42618784).
+synonym: "cranial bone marrow" RELATED []
+synonym: "skull BM" RELATED OMO:0003000 []
+synonym: "skull bone marrow" EXACT []
+xref: SCTID:712962003
+intersection_of: UBERON:0002371 ! bone marrow
+intersection_of: part_of UBERON:0003129 ! skull
+relationship: dc-contributor https://orcid.org/0000-0002-6601-2165 ! Christopher J. Mungall
+property_value: dcterms-date "2026-08-20T04:59:35Z" xsd:dateTime
+property_value: external_ontology_notes "SCTID:712962003 ('Structure of bone marrow of cranium') is scoped to the cranium rather than the whole skull, so it excludes mandibular marrow that this class admits; its SNOMED children cover frontal, temporal, sphenoid and nasal-orbit marrow. The FMA has no corresponding grouping class - it descends from 'Bone marrow of flat bone' (FMA:303320) straight to per-bone classes such as FMA:303380 (frontal), FMA:303382 (parietal), FMA:303388 (occipital) and FMA:303454 (temporal) - so no FMA xref is asserted here." xsd:string {external_ontology="FMA"}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3758" xsd:anyURI
+property_value: terminology_notes "In the neuroimmunology literature 'skull bone marrow' is generally used for calvarial marrow specifically (see 'bone marrow of calvaria'); marrow of the basicranium (UBERON:0002517) is sampled and reported as a separate compartment, as are vertebral, sternal and femoral marrow. Annotate to 'bone marrow of calvaria' where the calvaria is what was sampled." xsd:string
+
+[Term]
+id: UBERON:1200343
+name: bone marrow of calvaria
+def: "A bone marrow of skull that is located within the diploic spaces of the calvaria (skull vault). It is the principal haematopoietic compartment of the mammalian skull and is connected to the dura mater by transcalvarial channels; its immune composition differs between anterior (frontal, parietal) and posterior (interparietal, occipital) territories." [PMID:35301477, PMID:41389063, PMID:42618784]
+comment: In the mouse, lymphoid clusters containing follicular helper-like T cells, B cells and follicular dendritic cells are enriched in the marrow of the occipital and interparietal regions and are sparse in the frontal and parietal regions (PMID:42618784).
+synonym: "calvarial bone marrow" EXACT []
+synonym: "calvarial marrow" EXACT []
+synonym: "skull cap bone marrow" RELATED []
+intersection_of: UBERON:1200342 ! bone marrow of skull
+intersection_of: part_of UBERON:0004339 ! vault of skull
+relationship: dc-contributor https://orcid.org/0000-0002-6601-2165 ! Christopher J. Mungall
+property_value: dcterms-date "2026-08-20T04:59:35Z" xsd:dateTime
+property_value: external_ontology_notes "Neither the FMA nor SNOMED has a calvarial marrow grouping class. The FMA covers the same territory with per-bone classes: FMA:303380 (frontal), FMA:303382 (parietal), FMA:303388 (occipital) and FMA:303390 (sutural bone); these are the natural xref targets if regional calvarial marrow terms are added." xsd:string {external_ontology="FMA"}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3758" xsd:anyURI
+property_value: terminology_notes "The differentia uses 'vault of skull' (UBERON:0004339), whose own comment records that the vault may not be precisely equivalent to the calvaria - sources differ on whether the temporal, ethmoid and sphenoid bones are included. That ambiguity is inherited here rather than introduced: this class is intended as the marrow of whatever 'vault of skull' covers, which is the compartment the calvarial bone marrow literature samples." xsd:string
+
+[Term]
+id: UBERON:1200386
+name: holothurian cloaca
+def: "A subdivision of the digestive tract that is the posterior-most region of the gut of a sea cucumber, and from the dorsal wall of whose anterior part the respiratory trees arise." [PMID:19238446, PMID:22160455]
+comment: Distinct from 'cloaca' (UBERON:0000162), which is restricted to vertebrates and is defined as a common chamber receiving both the intestine and the excretory system; the holothurian structure is called a cloaca for its terminal position in the gut, and no homology with the vertebrate cloaca is asserted. After evisceration, the respiratory trees regenerate from cells of the coelomic and luminal epithelia of the cloaca (PMID:19238446).
+synonym: "cloaca" BROAD [PMID:19238446, PMID:22160455]
+is_a: UBERON:0004921 ! subdivision of digestive tract
+relationship: dc-contributor https://orcid.org/0000-0001-5025-5886
+relationship: in_taxon NCBITaxon:7705 ! Holothuroidea
+property_value: dcterms-date "2026-10-13T20:58:56Z" xsd:dateTime
+property_value: development_notes "The germ layer of origin is unresolved. The holothurian cloaca is traditionally held to be ectodermal and lined by a cuticular epithelium, but its anterior part has been reported to be lined by enterocytes and to lack a cuticle, suggesting an endodermal origin for that part. No developmental relationships are asserted for this reason." xsd:string {source="PMID:22160455"}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3775" xsd:anyURI
+
+[Term]
+id: UBERON:1200387
+name: respiratory tree (Holothuroidea)
+def: "A respiration organ of a sea cucumber, one of a pair of branching tubular diverticula that arise from the dorsal wall of the anterior part of the cloaca, lie in the body cavity on either side of the intestine, and are ventilated with seawater drawn in through the anus and cloaca." [PMID:19238446, PMID:22160455, Wikipedia:Sea_cucumber]
+comment: Respiratory trees evolved within Holothuroidea and are absent in other echinoderms (PMID:19238446). They are present in Pneumonophora, the clade comprising all holothurians except Apodida and part of the traditional Elasipodida (PMID:28263876); NCBI Taxonomy does not carry Pneumonophora, so the taxon constraint is set at Holothuroidea with Apodida excluded. Besides gas exchange, the respiratory trees act together with the intestine as excretory organs (Wikipedia:Sea_cucumber).
+synonym: "holothurian respiratory tree" EXACT []
+is_a: UBERON:0000171 ! respiration organ
+relationship: connected_to UBERON:1200386 ! holothurian cloaca
+relationship: dc-contributor https://orcid.org/0000-0001-5025-5886
+relationship: develops_from UBERON:1200386 {source="PMID:22160455"} ! holothurian cloaca
+relationship: in_taxon NCBITaxon:7705 ! Holothuroidea
+relationship: located_in UBERON:0002323 ! coelemic cavity lumen
+relationship: never_in_taxon NCBITaxon:7701 {source="PMID:28263876"}
+property_value: dcterms-date "2026-10-14T10:58:02Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3774" xsd:anyURI
+property_value: terminology_notes "Labelled 'respiratory tree (Holothuroidea)' rather than 'respiratory tree', and 'respiratory tree' is deliberately not recorded as a synonym, because that phrase is widely used for the branching airways of the vertebrate lung (the tracheobronchial tree) and would otherwise attract vertebrate annotations to this class." xsd:string
+
+[Term]
+id: UBERON:1250000
+name: cortical hem
+def: "A transient embryonic neuroepithelial signaling center of the dorsal telencephalic midline, forming a narrow wedge-shaped strip at the medial edge of each cerebral hemisphere between the hippocampal/cortical neuroepithelium laterally and the telencephalic choroid plexus medially. The cortical hem secretes multiple WNT and BMP morphogens, acts as the embryonic organizer of the hippocampus, and is a major source of Reelin-positive Cajal-Retzius neurons that migrate tangentially into the cortical marginal zone. It is present during early embryonic stages (approximately E10.5-E14.5 in mouse; Carnegie stages 16-19 and up to around 8 gestational weeks in human) and regresses as development proceeds, giving way in mammals to the fimbria." [PMID:18202285, PMID:24948604, PMID:9584130]
+synonym: "hippocampal organizer" RELATED [PMID:18202285]
+xref: EMAPA:38142
+xref: Wikidata:Q109361923
+is_a: UBERON:0002616 ! regional part of brain
+relationship: dc-contributor https://orcid.org/0000-0002-7073-9172 ! David Osumi-Sutherland
+relationship: part_of UBERON:0000203 ! pallium
+property_value: dcterms-date "2026-10-13T16:15:39Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3787" xsd:anyURI
+created_by: ai4c-agent
+
+[Term]
+id: UBERON:1250001
+name: fetus
+def: "A late embryo of a eutherian mammal, existing from the completion of organogenesis until birth." [https://github.com/obophenotype/uberon/issues/3793]
+comment: Restricted to Eutheria, where 'fetus' is used consistently across species, with broadly similar criteria for its start (completion of organogenesis) and with birth as its end. The term is also used for marsupials, but there the start criteria differ, and birth occurs before the point at which embryogenesis would be considered complete in eutherians. The term does not apply to monotremes, because 'fetus' is only used for viviparous animals. 'Fetus' is sometimes used for other viviparous animals (e.g. some sharks and invertebrates), but this is a matter of terminology only and such structures are not covered by this class.
+synonym: "eutherian fetus" EXACT []
+xref: BTO:0000449
+xref: CALOHA:TS-0360
+xref: FMA:63919
+xref: MESH:D005333
+xref: NCIT:C13235
+xref: SCTID:83418008
+xref: UMLS:C0015965 {source="ncithesaurus:Fetus"}
+intersection_of: UBERON:0000323 ! late embryo
+intersection_of: existence_starts_and_ends_during UBERON:1250002 ! fetal stage
+intersection_of: in_taxon NCBITaxon:9347 ! Eutheria
+relationship: dc-contributor https://orcid.org/0000-0002-7073-9172 ! David Osumi-Sutherland
+property_value: dcterms-date "2026-10-21T13:04:51Z" xsd:dateTime
+property_value: external_definition "Fetal structure, which is a developmental form of a vertebrate animal at any given time point from 8 weeks of gestation to birth (or hatching). Examples: There is only one fetus[FMA:63919]." xsd:string {source="FMA:63919"}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3793" xsd:anyURI
+created_by: ai4c-agent
+
+[Term]
+id: UBERON:1250002
+name: fetal stage
+def: "A late embryonic stage of a eutherian mammal, extending from the completion of organogenesis until birth." [https://github.com/obophenotype/uberon/issues/3793]
+comment: Restricted to Eutheria, where 'fetal stage' is used consistently across species, with broadly similar criteria for its start (completion of organogenesis) and with birth as its end. The term is also used for marsupials, but there the start criteria differ, and birth occurs before the point at which embryogenesis would be considered complete in eutherians. The term does not apply to monotremes, because 'fetal stage' is only used for viviparous animals. 'Fetal stage' is sometimes used for other viviparous animals (e.g. some sharks and invertebrates), but this is a matter of terminology only and such stages are not covered by this class.
+synonym: "eutherian fetal stage" EXACT []
+intersection_of: UBERON:0007220 ! late embryonic stage
+intersection_of: in_taxon NCBITaxon:9347 ! Eutheria
+relationship: dc-contributor https://orcid.org/0000-0002-7073-9172 ! David Osumi-Sutherland
+property_value: dcterms-date "2026-10-21T13:04:51Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3793" xsd:anyURI
+created_by: ai4c-agent
+
+[Term]
+id: UBERON:1250003
+name: anterior neural ectoderm
+def: "The rostral subdivision of the neuroectoderm, which arises during gastrulation and is marked by co-expression of SOX2 and OTX2 in the absence of GBX2. It is fated to give rise to the forebrain and midbrain, and is distinguished from the posterior neural ectoderm, which gives rise to the hindbrain." [PMID:42760324]
+comment: In the mouse embryo this domain is detectable by embryonic day 7.5 as the Sox2+ Otx2+ Gbx2- population of the neural ectoderm, positioned where classical fate maps place the prospective forebrain and midbrain. Sparse Sox2-CreER Confetti labelling at E7.5 yields clonal clusters that are almost exclusively confined either to the forebrain/midbrain or to the hindbrain, and human pluripotent stem cell-derived anterior neural ectoderm fails to acquire hindbrain identity when challenged with hindbrain-inducing signals in vitro, indicating that the two domains are already lineage restricted (PMID:42760324).
+synonym: "aNE" BROAD OMO:0003000 [PMID:42760324]
+synonym: "anterior neuroectoderm" EXACT [PMID:42760324]
+is_a: UBERON:0000479 ! tissue
+relationship: anterior_to UBERON:1250004 ! posterior neural ectoderm
+relationship: dc-contributor https://orcid.org/0000-0002-6601-2165 ! Christopher J. Mungall
+relationship: has_potential_to_develop_into UBERON:0001890 ! forebrain
+relationship: has_potential_to_develop_into UBERON:0001891 ! midbrain
+relationship: part_of UBERON:0002346 ! neuroectoderm
+property_value: dcterms-date "2026-09-20T04:00:00Z" xsd:dateTime
+property_value: editor_note "Genus is 'tissue' rather than 'presumptive structure' (UBERON:0006598) deliberately. Classifying this class as a presumptive structure makes it a subclass of 'future forebrain' (UBERON:0006240), 'presumptive midbrain' (UBERON:0009616) and 'presumptive hindbrain' (UBERON:0007277), whose equivalence axioms are 'presumptive structure and has_potential_to_develop_into some <brain region>'. Those classes assert develops_from the anterior or posterior neural tube, so the entailment would place this gastrulation-stage domain downstream of the neural tube, which is wrong. The has_potential_to_develop_into relations below therefore record the fate without the presumptive-structure genus." xsd:string
+property_value: homology_notes "Mutually exclusive Otx+ Sox2+ and Gbx+ Sox2+ ectodermal domains have been reported in the gastrulating embryos of mouse, macaque, chicken and zebrafish, and mutually exclusive otx+ versus gbx+ ectoderm arises during blastulation and gastrulation in the hemichordate Saccoglossus kowalevskii, suggesting that this subdivision may be conserved across deuterostomes." xsd:string {source="PMID:42760324"}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3777" xsd:anyURI
+property_value: terminology_notes "This class denotes the gastrulation-stage subdivision of the neural ectoderm, which precedes and should not be conflated with the neural plate and neural tube stage classes 'pre-chordal neural plate' (UBERON:0003056), 'future forebrain' (UBERON:0006240) and 'presumptive midbrain' (UBERON:0009616). PMID:42760324 defines anterior and posterior neural ectoderm as neural ectoderm arising during gastrulation, before the onset of Sox1 and Pax6 expression, and explicitly distinguishes them from the forebrain, midbrain and hindbrain neural progenitors that emerge afterwards." xsd:string
+created_by: ai4c-agent
+
+[Term]
+id: UBERON:1250004
+name: posterior neural ectoderm
+def: "The caudal subdivision of the neuroectoderm, which arises during gastrulation and is marked by co-expression of SOX2 and GBX2 with little or no OTX2. It is fated to give rise to the hindbrain, and is distinguished both from the anterior neural ectoderm, which gives rise to the forebrain and midbrain, and from the BRACHYURY+ CDX2+ neuromesodermal progenitors that give rise to the spinal cord." [PMID:42760324]
+comment: In the mouse embryo this domain is detectable by embryonic day 7.5 as the Sox2+ Gbx2+ population of the neural ectoderm; it also expresses Hoxa1 and Hoxb1, lies adjacent to the Aldh1a2/Raldh2 retinoic acid synthesis domain, and lies outside the posterior WNT-responsive domain that contains neuromesodermal and spinal cord progenitors. Acute 4-hydroxytamoxifen labelling of Gbx2-CreER; Rosa26-tdTomato embryos at E7.0-E7.5 gives progeny restricted to the hindbrain from E8.5 through to E18.5, with essentially no contribution to the forebrain or midbrain (PMID:42760324).
+synonym: "pNE" BROAD OMO:0003000 [PMID:42760324]
+synonym: "posterior neuroectoderm" EXACT [PMID:42760324]
+is_a: UBERON:0000479 ! tissue
+relationship: dc-contributor https://orcid.org/0000-0002-6601-2165 ! Christopher J. Mungall
+relationship: has_potential_to_develop_into UBERON:0002028 ! hindbrain
+relationship: part_of UBERON:0002346 ! neuroectoderm
+relationship: posterior_to UBERON:1250003 ! anterior neural ectoderm
+property_value: dcterms-date "2026-09-20T04:00:00Z" xsd:dateTime
+property_value: editor_note "Genus is 'tissue' rather than 'presumptive structure' (UBERON:0006598) deliberately. Classifying this class as a presumptive structure makes it a subclass of 'future forebrain' (UBERON:0006240), 'presumptive midbrain' (UBERON:0009616) and 'presumptive hindbrain' (UBERON:0007277), whose equivalence axioms are 'presumptive structure and has_potential_to_develop_into some <brain region>'. Those classes assert develops_from the anterior or posterior neural tube, so the entailment would place this gastrulation-stage domain downstream of the neural tube, which is wrong. The has_potential_to_develop_into relations below therefore record the fate without the presumptive-structure genus." xsd:string
+property_value: homology_notes "Mutually exclusive Otx+ Sox2+ and Gbx+ Sox2+ ectodermal domains have been reported in the gastrulating embryos of mouse, macaque, chicken and zebrafish, and mutually exclusive otx+ versus gbx+ ectoderm arises during blastulation and gastrulation in the hemichordate Saccoglossus kowalevskii, suggesting that this subdivision may be conserved across deuterostomes." xsd:string {source="PMID:42760324"}
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3777" xsd:anyURI
+property_value: terminology_notes "This class denotes the gastrulation-stage subdivision of the neural ectoderm, which precedes and should not be conflated with 'chordal neural plate' (UBERON:0003057) or 'presumptive hindbrain' (UBERON:0007277). Unlike 'chordal neural plate', which covers the whole neural plate posterior to the mid-hindbrain boundary, posterior neural ectoderm as described in PMID:42760324 is hindbrain-restricted: the spinal cord derives from a separate WNT-dependent neuromesodermal progenitor population." xsd:string
+created_by: ai4c-agent
 
 [Term]
 id: UBERON:1500000
@@ -221385,6 +221537,17 @@ intersection_of: part_of UBERON:0002107 ! liver
 relationship: dc-contributor https://orcid.org/0000-0003-2034-601X ! Maria C Keays
 
 [Term]
+id: UBERON:8400025
+name: interfollicular epidermis
+def: "The part of the skin epidermis that lies between hair follicles. It is continuous with the epithelium of the hair follicles." [PMID:29807713, PMID:35938157]
+synonym: "IFE" EXACT OMO:0003000 [PMID:29807713]
+is_a: UBERON:0000483 ! epithelium
+relationship: dc-contributor https://orcid.org/0000-0003-2034-601X ! Maria C Keays
+relationship: part_of UBERON:0001003 ! skin epidermis
+property_value: dcterms-date "2026-11-24T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/cell-ontology/issues/3879" xsd:anyURI
+
+[Term]
 id: UBERON:8410000
 name: duodeno-jejunal junction
 def: "The anatomical junction between the duodenum and the jejunum." [PMID:23961897, PMID:29064554]
@@ -222033,6 +222196,7 @@ relationship: dc-contributor https://orcid.org/0000-0002-2825-0621 ! Paola Ronca
 id: UBERON:8410062
 name: parasympathetic cholinergic nerve
 def: "A parasympathetic nerve that releases acetylcholine." [PMID:24676230]
+subset: added_by_HRA
 is_a: UBERON:0004293 ! parasympathetic nerve
 relationship: dc-contributor https://orcid.org/0000-0002-2825-0621 ! Paola Roncaglia
 relationship: overlaps CL:0000108 ! cholinergic neuron
@@ -222126,6 +222290,7 @@ property_value: dcterms-date "2022-01-27T10:41:44Z" xsd:dateTime
 id: UBERON:8410071
 name: subcapsular sinus ceiling
 def: "The section of the lymph node capsule that faces the subcapsular sinus. In human, it's characterized by specific protein markers." [https://orcid.org/0000-0001-7655-4833, PMID:31402260]
+subset: added_by_HRA
 synonym: "ceiling of subcapsular sinus of lymph node" EXACT []
 synonym: "floor of capsule of lymph node" EXACT []
 synonym: "subcapsular sinus of lymph node ceiling" EXACT []
@@ -222140,6 +222305,7 @@ property_value: dcterms-date "2022-02-22T17:04:49Z" xsd:dateTime
 id: UBERON:8410072
 name: subcapsular sinus floor
 def: "The section of the lymph node cortex that faces the subcapsular sinus. In human, it's characterized by specific protein markers." [https://orcid.org/0000-0001-7655-4833, PMID:31402260]
+subset: added_by_HRA
 synonym: "ceiling of cortex of lymph node" EXACT []
 synonym: "floor of subcapsular sinus of lymph node" EXACT []
 synonym: "subcapsular sinus of lymph node floor" EXACT []
@@ -222167,6 +222333,7 @@ created_by: http://orcid.org/0000-0002-2825-0621
 id: UBERON:8410074
 name: lymph node paracortical sinus
 def: "A lymph node sinus intimately associated with paracortical cords that originate in the interfollicular cortex and extend into the medullary cords." [https://orcid.org/0000-0001-7655-4833, PMID:17067937, PMID:9176696]
+subset: added_by_HRA
 synonym: "cortical sinus" RELATED []
 synonym: "lymphatic labyrinth" RELATED []
 synonym: "paracortical sinus" BROAD []
@@ -222182,6 +222349,7 @@ property_value: dcterms-date "2022-02-24T11:30:26Z" xsd:dateTime
 id: UBERON:8410075
 name: lymph node paracortical cord
 def: "Lymph node paracortical parenchyma containing dense networks of T cells, B cells, fibroblastic reticular cells, and dendritic cells." [https://orcid.org/0000-0001-7655-4833, PMID:17067937, PMID:49306]
+subset: added_by_HRA
 synonym: "paracortical cord" BROAD []
 is_a: UBERON:0000353 ! parenchyma
 relationship: dc-contributor https://orcid.org/0000-0002-2825-0621 ! Paola Roncaglia
@@ -222267,6 +222435,18 @@ synonym: "hair" BROAD [PMID:30783333]
 intersection_of: UBERON:0001037 ! strand of hair
 intersection_of: part_of UBERON:0000403 ! scalp
 relationship: dc-contributor https://orcid.org/0000-0001-8314-2140 ! Raymund Stefancsik
+
+[Term]
+id: UBERON:8420001 ! ethmoidal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8420002 ! anterior ethmoidal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8420003 ! posterior ethmoidal vein
+subset: added_by_HRA
 
 [Term]
 id: UBERON:8440000
@@ -223426,6 +223606,7 @@ property_value: editor_note "The surface layer is formed by a dense collagen mat
 id: UBERON:8480032
 name: neck of pancreas
 def: "The portion of the pancreas that connects the head of pancreas and the body of pancreas." [NCIT:C158551]
+subset: added_by_HRA
 synonym: "neck of the pancreas" EXACT [NCIT:C158551]
 synonym: "pancreatic neck" EXACT [FMA:14517]
 is_a: UBERON:0000064 ! organ part
@@ -223515,7 +223696,8 @@ synonym: "penaeid lymphoid organ" RELATED [PMID:20580831]
 synonym: "phagocytic organ" RELATED [PMID:12443012]
 is_a: UBERON:0005057 ! immune organ
 relationship: dc-contributor https://orcid.org/0000-0002-0819-0473 ! Paula Duek Roggli
-relationship: in_taxon NCBITaxon:6657
+relationship: in_taxon NCBITaxon:197562 ! Pancrustacea
+relationship: never_in_taxon NCBITaxon:6960 ! Hexapoda
 property_value: dcterms-date "2022-11-22T09:15:50Z" xsd:dateTime
 
 [Term]
@@ -223952,6 +224134,7 @@ property_value: dc-contributor "https://orcid.org/0000-0001-8415-4848" xsd:strin
 id: UBERON:8600000
 name: lobular bronchiole
 def: "A conductive airway that branches into terminal bronchioles." [PMID:16543587, PMID:27611890]
+subset: added_by_HRA
 synonym: "preterminal bronchiole" EXACT [PMID:16543587]
 is_a: UBERON:0002186 ! bronchiole
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -223961,6 +224144,7 @@ property_value: dcterms-date "2023-02-08T13:31:12Z" xsd:dateTime
 id: UBERON:8600001
 name: epithelium of lobular bronchiole
 def: "An epithelium of the lobular bronchiole." [FMA:62497]
+subset: added_by_HRA
 synonym: "epithelium of preterminal bronchiole" EXACT [PMID:16543587]
 synonym: "lobular bronchiole epithelium" EXACT [FMA:62497]
 intersection_of: UBERON:0000483 ! epithelium
@@ -223972,6 +224156,7 @@ property_value: dcterms-date "2023-02-10T14:26:09Z" xsd:dateTime
 id: UBERON:8600002
 name: mucosa of lobular bronchiole
 def: "A mucosa that is part of a lobular bronchiole." [FMA:263230]
+subset: added_by_HRA
 intersection_of: UBERON:0000344 ! mucosa
 intersection_of: part_of UBERON:8600000 ! lobular bronchiole
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -223981,6 +224166,7 @@ property_value: dcterms-date "2023-02-10T14:48:35Z" xsd:dateTime
 id: UBERON:8600003
 name: smooth muscle tissue of lobular bronchiole
 def: "A smooth muscle tissue that is part of a lobular bronchiole." [FMA:261081]
+subset: added_by_HRA
 intersection_of: UBERON:0001135 ! smooth muscle tissue
 intersection_of: part_of UBERON:8600000 ! lobular bronchiole
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -223991,6 +224177,7 @@ id: UBERON:8600004
 name: visceral muscle tissue
 def: "A muscle tissue that is associated with soft internal organs (viscera)." [BTO:0002780, CLAO:0001295]
 comment: It is quite common to refer to visceral muscles as smooth muscles, by analogy with vertebrates; however, most visceral muscles in arthropods are actually striated. {xref="https://en.wikipedia.org/wiki/Smooth_muscle", xref="FBbt:00005070", comment="PMID:8720463"}
+subset: added_by_HRA
 synonym: "visceral muscle" EXACT [] {comment="BTO:0002780"}
 is_a: UBERON:0002385 ! muscle tissue
 relationship: composed_primarily_of CL:0008007 ! visceral muscle cell
@@ -224001,6 +224188,7 @@ property_value: dcterms-date "2023-02-16T10:17:46Z" xsd:dateTime
 id: UBERON:8600005
 name: visceral smooth muscle tissue
 def: "A smooth muscle tissue that is associated with soft internal organs (viscera)." [PMID:12132390, PMID:33729000]
+subset: added_by_HRA
 synonym: "smooth musculature of viscera" EXACT [PMID:12132390]
 synonym: "visceral smooth muscle" EXACT [PMID:12132390]
 is_a: UBERON:0001135 ! smooth muscle tissue
@@ -224012,6 +224200,7 @@ property_value: dcterms-date "2023-02-16T10:32:12Z" xsd:dateTime
 id: UBERON:8600006
 name: visceral striated muscle tissue
 def: "A striated muscle tissue that is associated with soft internal organs (viscera)." [https://pressbooks.pub/rbtallitsch/chapter/chapter-6-muscle-tissue/, PMID:8720463]
+subset: added_by_HRA
 synonym: "striated visceral muscle tissue" EXACT []
 is_a: UBERON:0002036 ! striated muscle tissue
 is_a: UBERON:8600004 ! visceral muscle tissue
@@ -224022,6 +224211,7 @@ property_value: dcterms-date "2023-02-16T10:34:43Z" xsd:dateTime
 id: UBERON:8600007
 name: visceral transversely striated muscle tissue
 def: "A striated visceral muscle tissue that has a transverse striation." [PMID:8720463]
+subset: added_by_HRA
 synonym: "transversely striated visceral muscle tissue" EXACT []
 is_a: UBERON:8600006 ! visceral striated muscle tissue
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224031,6 +224221,7 @@ property_value: dcterms-date "2023-02-16T10:54:01Z" xsd:dateTime
 id: UBERON:8600008
 name: visceral obliquely striated muscle tissue
 def: "A striated visceral muscle tissue that has an oblique striation." [PMID:8720463, PMID:872199]
+subset: added_by_HRA
 is_a: UBERON:8600006 ! visceral striated muscle tissue
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 property_value: dcterms-date "2023-02-21T09:26:41Z" xsd:dateTime
@@ -224040,6 +224231,7 @@ id: UBERON:8600009
 name: subsegmental bronchus
 def: "Branch of conducting airway between a segmental bronchus and a preterminal bronchiole." [ISBN:0781785898, ISBN:9780702077050, Wikipedia:Bronchus]
 comment: Like other bronchi, the walls of a subsegmental bronchus contain plates of cartilage. Notably, the cartilage plates become smaller and more widely dispersed with each branching. {xref="https://doi.org/10.1016/B978-0-12-381361-9.00009-3", xref="PMID:14913504"}
+subset: added_by_HRA
 synonym: "intrasegmental bronchus" RELATED [https://doi.org/10.1016/B978-0-12-381361-9.00009-3]
 is_a: UBERON:0002185 ! bronchus
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224057,6 +224249,7 @@ property_value: dcterms-date "2023-03-14T14:54:15Z" xsd:dateTime
 id: UBERON:8600010
 name: bronchial submucosal gland ciliated duct
 def: "A ciliated duct part of a bronchial submucosal gland." [PMID:30864819]
+subset: added_by_HRA
 intersection_of: UBERON:8600014 ! submucosal gland ciliated duct
 intersection_of: part_of UBERON:8410043 ! bronchus submucosal gland
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224067,6 +224260,7 @@ property_value: dcterms-date "2023-05-02T08:07:56Z" xsd:dateTime
 id: UBERON:8600011
 name: tracheal submucosal gland ciliated duct
 def: "A ciliated duct part of a tracheal submucosal gland." [PMID:30864819]
+subset: added_by_HRA
 intersection_of: UBERON:8600014 ! submucosal gland ciliated duct
 intersection_of: part_of UBERON:0005203 ! trachea gland
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224077,6 +224271,7 @@ property_value: dcterms-date "2023-05-02T08:08:14Z" xsd:dateTime
 id: UBERON:8600012
 name: submucosal gland acinus
 def: "A spherical or tubular structure in a submucosal gland that produces and secretes mucus and other substances into the ducts leading to the surface epithelium." [PMID:17394068, PMID:17707699, PMID:25648514, PMID:30864819]
+subset: added_by_HRA
 intersection_of: UBERON:0009842 ! glandular acinus
 intersection_of: part_of UBERON:0011148 ! submucosal gland
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224086,6 +224281,7 @@ property_value: dcterms-date "2023-05-02T08:57:27Z" xsd:dateTime
 id: UBERON:8600013
 name: submucosal gland collecting duct
 def: "A non-secretory tubular structure in the submucosal gland where secretions are collected before flowing towards the surface epithelium." [PMID:10520827, PMID:17707699, PMID:25648514, PMID:30864819]
+subset: added_by_HRA
 is_a: UBERON:0000058 ! duct
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:0011148 ! submucosal gland
@@ -224095,6 +224291,7 @@ property_value: dcterms-date "2023-05-02T08:08:59Z" xsd:dateTime
 id: UBERON:8600014
 name: submucosal gland ciliated duct
 def: "A ciliated tubular structure in a submucosal gland connecting the submucosal gland collecting duct with the surface epithelium." [PMID:17707699, PMID:30864819]
+subset: added_by_HRA
 is_a: UBERON:0000058 ! duct
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: has_part CL:0000067 ! ciliated epithelial cell
@@ -224105,6 +224302,7 @@ property_value: dcterms-date "2023-05-02T08:09:14Z" xsd:dateTime
 id: UBERON:8600015
 name: posterior sector of right lobe of liver
 def: "The posterior sector of the right lobe of the liver." [PMID:30992874]
+subset: added_by_HRA
 synonym: "lateral sector of right lobe of liver" EXACT [PMID:24453062]
 synonym: "liver right lateral lobe" RELATED [https://orcid.org/0000-0002-6443-9376]
 synonym: "right hepatic posterior sector" EXACT [PMID:30487943]
@@ -224118,6 +224316,7 @@ property_value: dcterms-date "2023-05-15T10:46:34Z" xsd:dateTime
 id: UBERON:8600016
 name: anterior sector of right lobe of liver
 def: "The anterior sector of the right lobe of the liver." [PMID:30992874]
+subset: added_by_HRA
 synonym: "liver right medial lobe" RELATED [https://orcid.org/0000-0002-6443-9376]
 synonym: "medial sector of right lobe of liver" EXACT [PMID:24453062]
 synonym: "right hepatic anterior sector" EXACT [PMID:30487943]
@@ -224131,6 +224330,7 @@ id: UBERON:8600017
 name: bronchopulmonary segment
 def: "A discrete anatomical unit of the lung that is composed of a segmental bronchus and the lung tissue supplied by that bronchus. A bronchopulmonary segment exhibits a pyramidal shape, with its apex pointing towards the center of the lung and its base toward the pleural surface." [doi:10.1016/j.mpaic.2008.09.022, FMA:7312, PMID:18271171, PMID:33620799]
 comment: A bronchopulmonary segment is surrounded by connective tissue septa, which are continuous with the pleural surface and prevent air collateralization between segments somewhat. In humans, the right lung has ten bronchopulmonary segments and eight or nine bronchopulmonary segments in the left lung. {xref="doi:10.1016/j.mpaic.2008.09.022", xref="PMID:18271171"}
+subset: added_by_HRA
 synonym: "lung segment" EXACT [PMID:33620799]
 is_a: UBERON:0000063 ! organ subunit
 relationship: contributes_to_morphology_of UBERON:0000101 ! lobe of lung
@@ -224144,6 +224344,7 @@ id: UBERON:8600018
 name: neuroendocrine system
 def: "A regulatory system of the body that integrates the nervous system and the endocrine system. This system is formed by specialized neuroendocrine cells located mainly in the nervous system and neuroendocrine glands. However, they can also be found as either single cells or small clusters of cells dispersed throughout the surface epithelium of different tissues. The neuroendocrine system functions through the release of neurotransmitters and neurohormones, enabling communication between the endocrine and nervous systems to govern vitally important processes that include growth, reproduction, metabolism and energy homeostasis, electrolyte and water balance, and responses to stress." [doi:10.1016/B978-0-12-375097-6.10001-0, PMID:15481802, PMID:17003257, PMID:25905254, Wikipedia:endocrinology]
 comment: In vertebrates, the hypothalamic-pituitary-target organ axis (H-P axis), the autonomic nervous system (ANS) and the diffuse neuroendocrine or APUD system contribute to the neuroendocrine system. {xref="PMID:15481802"}
+subset: added_by_HRA
 synonym: "NES" RELATED OMO:0003000 [PMID:15481802]
 is_a: UBERON:0000467 ! anatomical system
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224155,6 +224356,7 @@ property_value: dcterms-date "2023-08-29T10:49:45Z" xsd:dateTime
 id: UBERON:8600019
 name: placental basal plate
 def: "A maternal facing structure of the placental disc, adjacent to the intervillous space. Major components of the placental basal plate include decidua basalis, fibrinoid, connective tissue, extravillous trophoblasts, and residues of degenerating villi and maternal vessels." [PMID:17059842, PMID:32108320]
+subset: added_by_HRA
 synonym: "PBP" RELATED OMO:0003000 [PMID:31002314]
 synonym: "placenta basal plate" EXACT [PMID:32108320]
 is_a: UBERON:0010000 ! multicellular anatomical structure
@@ -224167,6 +224369,7 @@ property_value: dcterms-date "2023-09-14T08:19:13Z" xsd:dateTime
 id: UBERON:8600020
 name: placental septum
 def: "An extension of the basal plate that protrudes into the intervillous space, creating a system of grooves which delimit elevated areas, also known as cotyledons or maternal lobes." [doi:10.1007/978-3-030-84725-8, PMID:32108320]
+subset: added_by_HRA
 synonym: "placenta septum" EXACT [PMID:35190336]
 synonym: "placental septa" RELATED OMO:0003004 [doi:10.1007/BF00406305]
 is_a: UBERON:0003037 ! septum
@@ -224179,6 +224382,7 @@ property_value: dcterms-date "2023-09-14T08:59:34Z" xsd:dateTime
 id: UBERON:8600021
 name: chorionic plate blood vessel
 def: "A blood vessel that is part of the chorionic plate." [https://www.ncbi.nlm.nih.gov/books/NBK53254/]
+subset: added_by_HRA
 intersection_of: UBERON:0001981 ! blood vessel
 intersection_of: part_of UBERON:0004027 ! chorionic plate
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224188,6 +224392,7 @@ property_value: dcterms-date "2023-09-14T09:09:36Z" xsd:dateTime
 id: UBERON:8600022
 name: pulmonary interlobular septum
 def: "A septum that surrounds and gives shape to the secondary pulmonary lobules, it is composed of connective tissue within which run the pulmonary veins and lymphatic vessels." [doi:10.53347/rID-8764, PMID:22283705, PMID:3259815]
+subset: added_by_HRA
 synonym: "interlobular interstitium" RELATED [doi:10.53347/rID-8764]
 synonym: "interlobular septa" BROAD OMO:0003004 [PMID:3259815]
 synonym: "interlobular septum" BROAD [doi:10.53347/rID-8764]
@@ -224203,6 +224408,7 @@ property_value: dcterms-date "2023-10-23T08:52:12Z" xsd:dateTime
 id: UBERON:8600023
 name: placental villous stroma
 def: "A stroma that is part of a chorionic villus (placental villus). A placental villous stroma supports the fetal capillaries and villous trophoblast." [PMID:31512233]
+subset: added_by_HRA
 synonym: "chorionic villous stroma" EXACT [PMID:12624135]
 synonym: "CVS" RELATED OMO:0003000 [PMID:12624135]
 intersection_of: UBERON:0003891 ! stroma
@@ -224215,6 +224421,7 @@ property_value: dcterms-date "2023-07-04T10:46:17Z" xsd:dateTime
 id: UBERON:8600024
 name: pulmonary venule
 def: "A venule that is part of a lung and drains oxygenated blood from pulmonary capillaries. A pulmonary venule merges into a pulmonary vein branch that runs in the pulmonary interlobular septa." [PMID:22283705, PMID:30247823]
+subset: added_by_HRA
 intersection_of: UBERON:0001979 ! venule
 intersection_of: part_of UBERON:0002048 ! lung
 relationship: connected_to UBERON:0002016 ! pulmonary vein
@@ -224227,6 +224434,7 @@ property_value: dcterms-date "2023-10-24T11:26:27Z" xsd:dateTime
 id: UBERON:8600025
 name: intervillous space
 def: "An anatomical space that separates the basal plate and the chorionic plate. The intervillous space is filled with endometrial gland secretions during early stages of the pregnancy and later perfused with maternal blood, bathing the chorionic villous tree." [doi:10.1007/978-3-030-84725-8, PMID:32108320]
+subset: added_by_HRA
 is_a: UBERON:0000464 ! anatomical space
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:8600038 ! placental disc
@@ -224237,6 +224445,7 @@ property_value: dcterms-date "2023-12-12T11:50:32Z" xsd:dateTime
 id: UBERON:8600026
 name: chorionic villous tree
 def: "A tree-like structure formed by chorionic villi that sprouts from the chorionic plate in the placental disc. The arborous shape of the chorionic villous tree provides maximal contact area with maternal blood in the intervillous space." [doi:10.1007/978-3-030-84725-8]
+subset: added_by_HRA
 synonym: "placental villous tree" EXACT [PMID:9260835]
 synonym: "villous tree" BROAD [doi:10.1007/978-3-030-84725-8]
 is_a: UBERON:0000061 ! anatomical structure
@@ -224250,6 +224459,7 @@ property_value: dcterms-date "2023-12-12T11:57:24Z" xsd:dateTime
 id: UBERON:8600027
 name: chorionic stem villus
 def: "A chorionic villus that provides structural support to the villous tree. A chorionic stem villus is characterized by a condensed fibrous stroma in which fetal arteries, veins, arterioles, and venules are embedded. It represents a distributing framework for fetal chorionic circulation, supplying the floating villi. It can exhibit a diameter ranging from approximately 3000 μm (trunci near the chorionic plate) to 80 μm (smallest ramuli chorii)." [doi:10.1007/978-3-030-84725-8, PMID:9260835]
+subset: added_by_HRA
 synonym: "placental stem villus" EXACT [PMID:9260835]
 is_a: UBERON:0007106 ! chorionic villus
 relationship: branching_part_of UBERON:8600026 ! chorionic villous tree
@@ -224261,6 +224471,7 @@ property_value: dcterms-date "2023-12-12T13:00:59Z" xsd:dateTime
 id: UBERON:8600028
 name: chorionic mesenchymal villus
 def: "The first generation of a tertiary villus that is derived from a syncytial sprout by the invasion of the mesenchyme, in which blood vessels differentiate through vasculogenesis, and gradually transforms into a new immature intermediate villus. A chorionic mesenchymal villus has a thick trophoblastic covering, and cytotrophoblast cells are interposed between syncytium and the trophoblastic basal lamina over 50–100% of the surface. The stroma is characterized by loosely arranged collagen fibers that enmesh mesenchymal and some villous macrophages. The fetal capillaries are poorly developed." [doi:10.1007/978-3-030-84725-8]
+subset: added_by_HRA
 synonym: "mesenchymal villus" BROAD [doi:10.1007/978-3-030-84725-8]
 is_a: UBERON:0009995 ! tertiary chorionic villus
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224270,6 +224481,7 @@ property_value: dcterms-date "2023-12-12T13:38:12Z" xsd:dateTime
 id: UBERON:8600029
 name: chorionic immature intermediate villus
 def: "A bulbous, immature chorionic villus that is formed of loose connective tissue with few fetal vessels. A chorionic immature intermediate villus develops from a chorionic mesenchymal villus, and is the forerunner of a chorionic stem villus." [doi:10.1007/978-3-030-84725-8, PMID:487407, PMID:9260835]
+subset: added_by_HRA
 synonym: "immature intermediate villus" RELATED [doi:10.1007/978-3-030-84725-8, PMID:21452443]
 is_a: UBERON:0007106 ! chorionic villus
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224281,6 +224493,7 @@ property_value: dcterms-date "2023-12-12T13:41:05Z" xsd:dateTime
 id: UBERON:8600030
 name: chorionic terminal villus
 def: "The most distal part of a chorionic villus. A chorionic terminal villus is a grape-like structure characterized by a high degree of capillarization and highly dilated sinusoids. A terminal villus has less stroma and a discontinuous cytotrophoblast layer, and contains 4–6 fetal capillaries per cross section. It exhibits a diameter ranging from 40 to about 80 μm." [doi:10.1007/978-3-030-84725-8, PMID:21452443]
+subset: added_by_HRA
 synonym: "terminal villus" BROAD [PMID:21452443]
 is_a: UBERON:8600032 ! chorionic floating villus
 relationship: branching_part_of UBERON:8600026 ! chorionic villous tree
@@ -224291,6 +224504,7 @@ property_value: dcterms-date "2023-12-12T13:41:16Z" xsd:dateTime
 id: UBERON:8600031
 name: chorionic mature intermediate villus
 def: "A slender branch of a chorionic stem villus. A chorionic mature intermediate villus lacks fetal arterioles and venules in the stroma, which is composed of slender fetal capillaries embedded into a loose connective tissue that is rich in cells but poor in fibers. It exhibits a diameter ranging from 60 to about 100 μm." [doi:10.1007/978-3-030-84725-8, PMID:21452443]
+subset: added_by_HRA
 synonym: "mature intermediate villus" BROAD [PMID:21452443]
 is_a: UBERON:8600032 ! chorionic floating villus
 relationship: branching_part_of UBERON:8600026 ! chorionic villous tree
@@ -224302,6 +224516,7 @@ property_value: dcterms-date "2023-12-12T13:41:28Z" xsd:dateTime
 id: UBERON:8600032
 name: chorionic floating villus
 def: "A chorionic villus that is not attached to the placental basal plate and it is immersed in maternal blood." [doi:10.1007/978-3-030-84725-8, PMID:31870762, PMID:32513715]
+subset: added_by_HRA
 synonym: "floating villus" BROAD [PMID:31870762]
 synonym: "free-floating villus" BROAD [doi:10.1007/978-3-030-84725-8]
 is_a: UBERON:0007106 ! chorionic villus
@@ -224313,6 +224528,7 @@ property_value: dcterms-date "2023-12-12T13:42:09Z" xsd:dateTime
 id: UBERON:8600033
 name: chorionic anchoring villus
 def: "A distal smaller chorionic stem villus that is connected to the maternal side of the placenta (in early gestational stages to the decidua, and later to the developing basal plate) via a cytotrophoblast cell column. A chorionic anchoring villus stabilizes the position of the villous tree in the maternal intervillous bloodstream." [doi:10.1007/978-3-030-84725-8, PMID:15142834, PMID:32513715, PMID:9260835]
+subset: added_by_HRA
 synonym: "anchoring villus" BROAD [PMID:15142834]
 is_a: UBERON:8600027 ! chorionic stem villus
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224322,6 +224538,7 @@ property_value: dcterms-date "2023-12-12T13:42:20Z" xsd:dateTime
 id: UBERON:8600034
 name: jejunum lamina propria
 def: "A lamina propria that is part of a jejunum." [PMID:9394954]
+subset: added_by_HRA
 synonym: "jejunal lamina propria" EXACT [PMID:1556433]
 synonym: "lamina propria of jejunum" EXACT [PMID:22763879]
 intersection_of: UBERON:0000030 ! lamina propria
@@ -224335,6 +224552,7 @@ property_value: dcterms-date "2024-01-09T16:36:35Z" xsd:dateTime
 id: UBERON:8600035
 name: ileum lamina propria
 def: "A lamina propria that is part of an ileum." [PMID:29316348]
+subset: added_by_HRA
 synonym: "ileal lamina propria" EXACT [PMID:37467267]
 synonym: "lamina propria of ileum" EXACT [PMID:36067905]
 intersection_of: UBERON:0000030 ! lamina propria
@@ -224348,6 +224566,7 @@ property_value: dcterms-date "2024-01-09T16:48:17Z" xsd:dateTime
 id: UBERON:8600036
 name: kidney loop of Henle long descending thin limb outer medulla
 def: "A section of the long descending thin limb of the loop of Henle that is part of the outer medulla of the kidney." [PMID:33769951]
+subset: added_by_HRA
 synonym: "DTL2" RELATED OMO:0003000 [PMID:33769951]
 synonym: "long descending limb of the loop of Henle in the outer medulla" EXACT [PMID:33769951]
 is_a: UBERON:0000064 ! organ part
@@ -224361,6 +224580,7 @@ property_value: dcterms-date "2024-01-15T13:28:03Z" xsd:dateTime
 id: UBERON:8600037
 name: kidney loop of Henle long descending thin limb inner medulla
 def: "A section of the long descending thin limb of the loop of Henle that is part of the inner medulla of the kidney." [PMID:33769951]
+subset: added_by_HRA
 synonym: "DTL3" RELATED OMO:0003000 [PMID:33769951]
 synonym: "long descending limb of the loop of Henle in the inner medulla" EXACT [PMID:33769951]
 is_a: UBERON:0000064 ! organ part
@@ -224374,6 +224594,7 @@ property_value: dcterms-date "2024-01-15T13:32:25Z" xsd:dateTime
 id: UBERON:8600038
 name: placental disc
 def: "A disc-shaped structure that is part of the placenta. A placental disc supports fetal development through the exchange of nutrients between maternal and fetal bloodstreams. The placental disc is structured to keep the blood streams separate, while maximizing surface area for the transport of nutrients between them, to maintain an immunological barrier." [PMID:35496035]
+subset: added_by_HRA
 synonym: "placental disk" EXACT [PMID:30133439]
 is_a: UBERON:0000061 ! anatomical structure
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224384,6 +224605,7 @@ property_value: dcterms-date "2024-01-16T17:50:20Z" xsd:dateTime
 id: UBERON:8600039
 name: chorionic villous mesenchyme
 def: "A mesenchyme that is part of a chorionic villus." [doi:10.1007/978-3-030-84725-8]
+subset: added_by_HRA
 intersection_of: UBERON:0003104 ! mesenchyme
 intersection_of: part_of UBERON:0007106 ! chorionic villus
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224393,6 +224615,7 @@ property_value: dcterms-date "2024-01-16T18:13:12Z" xsd:dateTime
 id: UBERON:8600040
 name: chorionic stem villous blood vessel
 def: "A blood vessel that is part of a chorionic stem villus." [doi:10.1007/978-3-030-84725-8]
+subset: added_by_HRA
 synonym: "stem villous vessel" BROAD [PMID:7547738]
 intersection_of: UBERON:0001981 ! blood vessel
 intersection_of: part_of UBERON:8600027 ! chorionic stem villus
@@ -224403,6 +224626,7 @@ property_value: dcterms-date "2024-01-16T18:14:32Z" xsd:dateTime
 id: UBERON:8600041
 name: chorionic terminal villous capillary
 def: "A capillary that is part of a chorionic terminal villus. This capillary is generally narrow, but displays sinusoidal dilations along its length, often at the points of acute bends. These dilations bring the capillary endothelium into close contact with the overlying syncytiotrophoblast to form a vasculosyncytial membrane." [doi:10.1007/978-3-030-84725-8]
+subset: added_by_HRA
 synonym: "terminal villous capillary" BROAD [PMID:22461195]
 intersection_of: UBERON:0001982 ! capillary
 intersection_of: part_of UBERON:8600030 ! chorionic terminal villus
@@ -224413,6 +224637,7 @@ property_value: dcterms-date "2024-01-16T18:16:47Z" xsd:dateTime
 id: UBERON:8600042
 name: endometrial lymphatic vessel
 def: "A lymphatic vessel that is part of an endometrium." [PMID:23054374]
+subset: added_by_HRA
 intersection_of: UBERON:0001473 ! lymphatic vessel
 intersection_of: part_of UBERON:0001295 ! endometrium
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224422,6 +224647,7 @@ property_value: dcterms-date "2024-01-16T18:18:36Z" xsd:dateTime
 id: UBERON:8600043
 name: lateral wall of urinary bladder
 def: "A wall of the urinary bladder that is situated on the sides or flanks." [PMID:30548115]
+subset: added_by_HRA
 xref: FMA:15905
 is_a: UBERON:0001256 ! wall of urinary bladder
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224434,6 +224660,7 @@ property_value: dcterms-date "2024-02-29T10:09:51Z" xsd:dateTime
 id: UBERON:8600044
 name: left lateral wall of urinary bladder
 def: "A lateral wall of the urinary bladder that is located on the left side." [PMID:30548115]
+subset: added_by_HRA
 synonym: "left wall of bladder" BROAD [PMID:32233638]
 synonym: "left wall of urinary bladder" EXACT [FMA:15907]
 xref: FMA:15907
@@ -224448,6 +224675,7 @@ property_value: dcterms-date "2024-02-29T10:12:59Z" xsd:dateTime
 id: UBERON:8600045
 name: right lateral wall of urinary bladder
 def: "A lateral wall of the urinary bladder that is located on the right side." [PMID:30548115]
+subset: added_by_HRA
 synonym: "right wall of bladder" BROAD [PMID:32233638]
 synonym: "right wall of urinary bladder" EXACT [FMA:15906]
 xref: FMA:15906
@@ -224462,6 +224690,7 @@ property_value: dcterms-date "2024-02-29T10:14:47Z" xsd:dateTime
 id: UBERON:8600046
 name: anterior wall of urinary bladder
 def: "The most anterior wall of the urinary bladder." [doi:10.1007/978-3-642-71368-2_6, PMID:30548115]
+subset: added_by_HRA
 synonym: "anterior wall of bladder" BROAD [PMID:30548115]
 synonym: "bladder roof" RELATED [doi:10.1007/978-3-642-71368-2_6]
 xref: FMA:15903
@@ -224476,6 +224705,7 @@ property_value: dcterms-date "2024-02-29T10:20:11Z" xsd:dateTime
 id: UBERON:8600047
 name: posterior wall of urinary bladder
 def: "The most posterior wall of the urinary bladder." [PMID:30548115]
+subset: added_by_HRA
 synonym: "fundus" RELATED [doi:10.1007/978-3-642-71368-2_6]
 synonym: "posterior wall of bladder" BROAD [PMID:30548115]
 xref: FMA:15904
@@ -224490,6 +224720,7 @@ property_value: dcterms-date "2024-02-29T10:22:52Z" xsd:dateTime
 id: UBERON:8600048
 name: apex of urinary bladder
 def: "The anterior angle of the superior surface of the urinary bladder. The apex of urinary bladder is connected to the umbilicus by the urachus in embryos, and by the median umbilical ligament, a remnant of urachus, in adults." [doi:10.1016/j.mpsur.2013.04.013, doi:10.1016/j.mpsur.2016.04.001, PMID:31372192]
+subset: added_by_HRA
 synonym: "apex of bladder" BROAD [FMA:15914]
 synonym: "vertex of urinary bladder" EXACT [PMID:35986765]
 xref: FMA:15914
@@ -224506,6 +224737,7 @@ property_value: dcterms-date "2024-02-29T10:29:33Z" xsd:dateTime
 id: UBERON:8600049
 name: dome of urinary bladder
 def: "The anterosuperior surface of the urinary bladder, with boundaries at the apex and fundus of the urinary bladder." [doi:10.1016/j.mpsur.2016.04.001]
+subset: added_by_HRA
 xref: FMA:265241
 is_a: UBERON:0006984 ! anatomical surface
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224520,6 +224752,7 @@ id: UBERON:8600050
 name: trophoblast island
 def: "An accumulation of extravillous trophoblast cells at the tip of a floating villus or occasionally attached to the chorionic plate embedded in fibrin." [doi:10.1007/978-3-030-84725-8]
 comment: A trophoblast island is directly continuous with villous cytotrophoblast in places where the villous syncytiotrophoblast is interrupted. {xref="doi:10.1007/978-3-030-84725-8"}
+subset: added_by_HRA
 synonym: "cell island" RELATED [doi:10.1007/978-3-030-84725-8]
 synonym: "intraplacental trophoblast island" EXACT [PMID:33218578]
 synonym: "trophoblastic cell island" EXACT [doi:10.1007/978-3-030-84725-8]
@@ -224530,9 +224763,238 @@ relationship: located_in UBERON:8600025 ! intervillous space
 property_value: dcterms-date "2024-04-15T10:05:35Z" xsd:dateTime
 
 [Term]
+id: UBERON:8600051 ! segmental pulmonary vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600052 ! subsegmental pulmonary vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600053 ! esophageal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600054 ! supreme intercostal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600055 ! atrioventricular nodal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600056 ! lateral sacral vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600057 ! middle hemorrhoidal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600058 ! uterine vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600059 ! deep cervical vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600060 ! subsegmental pulmonary artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600061 ! intra-acinar venule
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600062 ! thyrocervical trunk
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600063 ! septal perforating artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600064 ! posterolateral artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600065 ! lateral femoral circumflex vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600066 ! basivertebral vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600067 ! bronchial venule
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600068 ! mental vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600069 ! deep lingual vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600070 ! dorsal lingual vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600071 ! sublingual vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600072 ! glandular venous plexus
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600073 ! circumflex humeral vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600074 ! thoracoacromial vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600075 ! transverse cervical vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600076 ! suboccipital venous plexus
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600077 ! pulmonary arteriole
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600078 ! ascending pharyngeal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600079 ! dural artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600080 ! pericardial artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600081 ! percardiacophrenic artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600082 ! superficial iliac circumflex vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600083 ! fibular vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600084 ! prostatic venule
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600085 ! hepatic portal venule
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600086 ! incisor artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600087 ! external nasal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600088 ! supratrochlear vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600089 ! transverse nasal root vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600090 ! hypophyseal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600091 ! inferior anastomotic vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600092 ! radial vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600093 ! ulnar vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600094 ! intra-acinar arteriole
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600095 ! ascending palatine artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600096 ! submental artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600097 ! deep lingual artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600098 ! dorsal lingual artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600099 ! accessory meningeal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600100 ! artery of pterygoid canal
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600101 ! descending palatine artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600102 ! left anterior descending artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600103 ! anterior internal vertebral venous plexus
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600104 ! intervertebral vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600105 ! lumbar vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600106 ! anterior humeral circumflex artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8600107 ! posterior humeral circumflex artery
+subset: added_by_HRA
+
+[Term]
 id: UBERON:8600108
 name: proximal ureter
 def: "A segment of the ureter that extends from the renal pelvis to the common iliac artery bifurcation (to form the internal and external iliac arteries)." [PMID:30422575]
+subset: added_by_HRA
 synonym: "abdominal ureter" EXACT [PMID:30422575]
 synonym: "upper ureter" EXACT [PMID:30422575]
 xref: FMA:15882
@@ -224549,6 +225011,7 @@ property_value: dcterms-date "2024-08-28T13:51:59Z" xsd:dateTime
 id: UBERON:8600109
 name: distal ureter
 def: "A segment of the ureter that extends from the common iliac artery bifurcation to the bladder. From there, the ureter curves back and follows the lateral pelvic wall inferiorly to connect with the posterolateral bladder wall." [PMID:30422575]
+subset: added_by_HRA
 synonym: "lower ureter" EXACT [PMID:30422575]
 synonym: "pelvic ureter" EXACT [PMID:30422575]
 xref: FMA:15883
@@ -224566,6 +225029,7 @@ property_value: dcterms-date "2024-08-28T14:15:03Z" xsd:dateTime
 id: UBERON:8600110
 name: intramural ureter
 def: "The terminal segment of the ureter that is continuous with the distal ureter, lies where the ureter enters the bladder and extends within the bladder wall. The intramural ureter is aperistaltic, serving as a reflux-preventing mechanism, preventing the backflow of urine from the bladder into the ureters." [PMID:14142154, PMID:30422575]
+subset: added_by_HRA
 synonym: "intravesical ureter" EXACT [doi:10.53347/rID-23183, PMID:33085409]
 xref: FMA:77289
 is_a: UBERON:0006555 ! excretory tube
@@ -224581,6 +225045,7 @@ property_value: dcterms-date "2024-08-28T14:39:53Z" xsd:dateTime
 id: UBERON:8600111
 name: right distal ureter
 def: "A distal ureter that is part of the right ureter." [PMID:30422575]
+subset: added_by_HRA
 synonym: "right lower ureter" EXACT [PMID:30422575]
 synonym: "right pelvic ureter" EXACT [PMID:30422575]
 xref: FMA:15886
@@ -224598,6 +225063,7 @@ property_value: dcterms-date "2024-08-28T15:12:29Z" xsd:dateTime
 id: UBERON:8600112
 name: left distal ureter
 def: "A distal ureter that is part of the left ureter." [PMID:30422575]
+subset: added_by_HRA
 synonym: "left lower ureter" EXACT [PMID:30422575]
 synonym: "left pelvic ureter" EXACT [PMID:30422575]
 xref: FMA:15887
@@ -224615,6 +225081,7 @@ property_value: dcterms-date "2024-08-28T15:15:32Z" xsd:dateTime
 id: UBERON:8600113
 name: right proximal ureter
 def: "A proximal ureter that is part of the right ureter." [PMID:30422575]
+subset: added_by_HRA
 synonym: "right abdominal ureter" EXACT [PMID:30422575]
 synonym: "right upper ureter" EXACT [PMID:30422575]
 xref: FMA:15884
@@ -224631,6 +225098,7 @@ property_value: dcterms-date "2024-08-28T15:19:31Z" xsd:dateTime
 id: UBERON:8600114
 name: left proximal ureter
 def: "A proximal ureter that is part of the left ureter." [PMID:30422575]
+subset: added_by_HRA
 synonym: "left abdominal ureter" EXACT [PMID:30422575]
 synonym: "left upper ureter" EXACT [PMID:30422575]
 xref: FMA:15885
@@ -224647,6 +225115,7 @@ property_value: dcterms-date "2024-08-28T15:19:51Z" xsd:dateTime
 id: UBERON:8600115
 name: right intramural ureter
 def: "An intramural ureter that is part of the right ureter." [PMID:30422575]
+subset: added_by_HRA
 synonym: "right intravesical ureter" EXACT [doi:10.53347/rID-23183]
 intersection_of: UBERON:8600110 ! intramural ureter
 intersection_of: part_of UBERON:0001222 ! right ureter
@@ -224661,6 +225130,7 @@ property_value: dcterms-date "2024-08-28T16:10:44Z" xsd:dateTime
 id: UBERON:8600116
 name: left intramural ureter
 def: "An intramural ureter that is part of the left ureter." [PMID:30422575]
+subset: added_by_HRA
 synonym: "left intravesical ureter" EXACT [doi:10.53347/rID-23183]
 intersection_of: UBERON:8600110 ! intramural ureter
 intersection_of: part_of UBERON:0001223 ! left ureter
@@ -224675,6 +225145,7 @@ property_value: dcterms-date "2024-08-28T16:10:50Z" xsd:dateTime
 id: UBERON:8600117
 name: antimesosalpinx
 def: "A posterior free border of a mesosalpinx." [https://vanat.ahc.umn.edu/ungDissect/Lab17/Lab17.html]
+subset: added_by_HRA
 synonym: "anti-mesosalpinx" EXACT [doi:10.1101/2020.08.23.263772]
 synonym: "posterior free border of mesosalpinx" EXACT [https://vanat.ahc.umn.edu/ungDissect/Lab17/Lab17.html]
 synonym: "posterior free edge of mesosalpinx" EXACT [https://orcid.org/0000-0001-7655-4833]
@@ -224689,6 +225160,7 @@ property_value: dcterms-date "2024-11-14T09:59:53Z" xsd:dateTime
 id: UBERON:8600118
 name: myenteric ganglion
 def: "A ganglion that is part of a myenteric plexus. The myoenteric ganglion serves as a control center for local gut functions, such as motility." [ILX:0793734, PMID:31855386]
+subset: added_by_HRA
 synonym: "myenteric plexus ganglion" EXACT [ILX:0793735]
 xref: ILX:0793734
 intersection_of: UBERON:0000045 ! ganglion
@@ -224700,6 +225172,7 @@ property_value: dcterms-date "2025-02-13T17:17:15Z" xsd:dateTime
 id: UBERON:8600119
 name: myenteric ganglion of small intestine
 def: "A myenteric ganglion located in the myenteric plexus of the small intestine." [ILX:0793735]
+subset: added_by_HRA
 xref: ILX:0793735
 intersection_of: UBERON:8600118 ! myenteric ganglion
 intersection_of: part_of UBERON:0002108 ! small intestine
@@ -224710,6 +225183,7 @@ property_value: dcterms-date "2025-02-13T17:20:16Z" xsd:dateTime
 id: UBERON:8600120
 name: atrial intrinsic cardiac ganglion
 def: "A ganglion that is part of the atrial region of the heart. The activation of efferent neurons in this ganglion results in the modulation of heart rate, atrio-ventricular node conduction, and inotropism of atria and ventricles." [ILX:0793555, PMID:23559611, PMID:33255284]
+subset: added_by_HRA
 synonym: "atrial ganglionated plexus" RELATED [ILX:0793555]
 xref: ILX:0793555
 intersection_of: UBERON:0014463 ! cardiac ganglion
@@ -224722,6 +225196,7 @@ id: UBERON:8600121
 name: lumbar ganglion
 def: "A ganglion that is part of the lumbar portion of the sympathetic trunk. The neurons in a lumbar ganglion are postganglionic sympathetic neurons that synapse with axons from preganglionic sympathetic neurons." [https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/lumbar-ganglia/23245, PMID:30969736, PMID:33085353, wikipediaversioned:Lumbar_ganglia&oldid=1023349088]
 comment: In humans there are four lumbar ganglia and they are positioned anterolateral to the lumbar vertebrae and deep to the psoas major muscle. {xref="PMID:30969736", xref="wikipediaversioned:Lumbar_ganglia&oldid=1023349088"}
+subset: added_by_HRA
 synonym: "lumbar paravertebral ganglion" EXACT [FMA:6472]
 synonym: "lumbar sympathetic ganglion" EXACT [FMA:6472]
 xref: FMA:6472
@@ -224734,6 +225209,7 @@ property_value: dcterms-date "2025-02-13T17:25:41Z" xsd:dateTime
 id: UBERON:8600122
 name: sacral ganglion
 def: "A ganglion that is part of the sacral portion of the sympathetic trunk. A sacral ganglion consists of postganglionic sympathetic neurons that receive presynaptic input from preganglionic sympathetic axons descending through the sympathetic trunk from thoracolumbar levels." [FMA:6473, https://www.elsevier.com/resources/anatomy/nervous-system/peripheral-nervous-system/sacral-ganglia/24872, PMID:33085353, wikipediaversioned:Sacral_ganglia&oldid=1222899024]
+subset: added_by_HRA
 synonym: "sacral sympathetic ganglion" EXACT [FMA:6473]
 xref: FMA:6473
 intersection_of: UBERON:0001807 ! paravertebral ganglion
@@ -224745,6 +225221,7 @@ property_value: dcterms-date "2025-02-24T14:04:14Z" xsd:dateTime
 id: UBERON:8600123
 name: lower airway ganglion
 def: "A parasympathetic ganglion that is located within the airway walls of the lower respiratory tract. This ganglion is responsible for controlling the constriction of the airway by stimulating smooth muscle contraction in the lower respiratory tract to regulate airflow." [doi:10.1016/B978-008045046-9.00635-5, ILX:0793573, PMID:35965034]
+subset: added_by_HRA
 synonym: "lower airway parasympathetic ganglion" EXACT [ILX:0793573]
 xref: ILX:0793573
 intersection_of: UBERON:0001808 ! parasympathetic ganglion
@@ -224756,6 +225233,7 @@ property_value: dcterms-date "2025-02-24T14:15:29Z" xsd:dateTime
 id: UBERON:8600124
 name: fallopian tube epithelium
 def: "A simple columnar epithelium that is part of the fallopian tube." [PMID:7714136, Wikipedia:Fallopian_tube]
+subset: added_by_HRA
 is_a: UBERON:0012274 ! columnar epithelium
 intersection_of: UBERON:0000483 ! epithelium
 intersection_of: part_of UBERON:0003889 ! fallopian tube
@@ -224767,6 +225245,7 @@ property_value: dcterms-date "2025-03-04T14:24:07Z" xsd:dateTime
 id: UBERON:8600125
 name: superior fallopian tube epithelium
 def: "The superior region of the fallopian tube epithelium." [https://orcid.org/0000-0001-6677-8489]
+subset: added_by_HRA
 is_a: UBERON:0000064 ! organ part
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:8600124 ! fallopian tube epithelium
@@ -224776,6 +225255,7 @@ property_value: dcterms-date "2025-03-04T14:25:21Z" xsd:dateTime
 id: UBERON:8600126
 name: inferior fallopian tube epithelium
 def: "The inferior region of the fallopian tube epithelium." [https://orcid.org/0000-0001-6677-8489]
+subset: added_by_HRA
 is_a: UBERON:0000064 ! organ part
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:8600124 ! fallopian tube epithelium
@@ -224785,6 +225265,7 @@ property_value: dcterms-date "2025-03-04T14:26:37Z" xsd:dateTime
 id: UBERON:8600127
 name: mesosalpinx-proximal fallopian tube epithelium
 def: "The most proximal region to the mesosalpinx of the fallopian tube epithelium." [https://orcid.org/0000-0001-6677-8489]
+subset: added_by_HRA
 is_a: UBERON:0000064 ! organ part
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:8600124 ! fallopian tube epithelium
@@ -224794,6 +225275,7 @@ property_value: dcterms-date "2025-03-04T14:27:25Z" xsd:dateTime
 id: UBERON:8600128
 name: antimesosalpinx-proximal fallopian tube epithelium
 def: "The most proximal region to the antimesosalpinx of the fallopian tube epithelium." [https://orcid.org/0000-0001-6677-8489]
+subset: added_by_HRA
 is_a: UBERON:0000064 ! organ part
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:8600124 ! fallopian tube epithelium
@@ -224803,6 +225285,7 @@ property_value: dcterms-date "2025-03-04T14:27:50Z" xsd:dateTime
 id: UBERON:8600129
 name: corpus hemorrhagicum
 def: "A transient, mesoderm-derived structure in the ovary that forms immediately after the rupture of a mature ovarian follicle during ovulation. It is formed by bleeding of small blood vessels in the follicle wall as the follicle collapses, resulting in a blood-filled center that rapidly clots. This structure develops into the corpus luteum." [https://ohiostate.pressbooks.pub/vethisto/chapter/13-the-ovary/, PMID:34330986, wikipedia:Corpus_hemorrhagicum]
+subset: added_by_HRA
 synonym: "CH" RELATED OMO:0003000 [PMID:34330986]
 is_a: UBERON:0004120 ! mesoderm-derived structure
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
@@ -224816,6 +225299,7 @@ property_value: dcterms-date "2025-05-27T08:38:48Z" xsd:dateTime
 id: UBERON:8600130
 name: superior muscular layer of fallopian tube
 def: "The most superior region of the muscularis layer of the fallopian tube." [https://orcid.org/0000-0001-6677-8489]
+subset: added_by_HRA
 is_a: UBERON:0000064 ! organ part
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:0006642 ! muscle layer of oviduct
@@ -224825,6 +225309,7 @@ property_value: dcterms-date "2025-03-04T15:32:23Z" xsd:dateTime
 id: UBERON:8600131
 name: inferior muscular layer of fallopian tube
 def: "The most inferior region of the muscularis layer of the fallopian tube." [https://orcid.org/0000-0001-6677-8489]
+subset: added_by_HRA
 is_a: UBERON:0000064 ! organ part
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:0006642 ! muscle layer of oviduct
@@ -224834,6 +225319,7 @@ property_value: dcterms-date "2025-03-04T15:32:52Z" xsd:dateTime
 id: UBERON:8600132
 name: mesosalpinx-proximal muscular layer of fallopian tube
 def: "The most proximal region to the mesosalpinx of the muscularis layer of the fallopian tube." [https://orcid.org/0000-0001-6677-8489]
+subset: added_by_HRA
 is_a: UBERON:0000064 ! organ part
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:0006642 ! muscle layer of oviduct
@@ -224843,6 +225329,7 @@ property_value: dcterms-date "2025-03-04T15:33:06Z" xsd:dateTime
 id: UBERON:8600133
 name: antimesosalpinx-proximal muscular layer of fallopian tube
 def: "The most proximal region to the antimesosalpinx of the muscularis layer of the fallopian tube." [https://orcid.org/0000-0001-6677-8489]
+subset: added_by_HRA
 is_a: UBERON:0000064 ! organ part
 relationship: dc-contributor https://orcid.org/0000-0001-6677-8489 ! Aleix Puig-Barbé
 relationship: part_of UBERON:0006642 ! muscle layer of oviduct
@@ -225243,6 +225730,286 @@ def: "A region of squamous epithelium found in the tracheobronchial tree - conti
 is_a: UBERON:0006914 ! squamous epithelium
 relationship: has_part CL:4030023 ! respiratory tract hillock cell
 relationship: part_of UBERON:0007196 ! tracheobronchial tree
+
+[Term]
+id: UBERON:8920000 ! anterior ciliary artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920001 ! short posterior ciliary artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920002 ! long posterior ciliary artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920003 ! right marginal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920004 ! segmental renal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920005 ! superior segmental renal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920006 ! anterior superior segmental renal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920007 ! anterior inferior segmental renal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920008 ! inferior segmental renal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920009 ! posterior segmental renal artery
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920010 ! left marginal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920011 ! stellate vein of kidney
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920012 ! segmental renal vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920013 ! anterior ciliary vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920014 ! left bronchial vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920015 ! right bronchial vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920016 ! right inferior pulmonary vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920017 ! left inferior pulmonary vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920018 ! right superior pulmonary vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8920019 ! left superior pulmonary vein
+subset: added_by_HRA
+
+[Term]
+id: UBERON:8930000
+name: inner cortex of lens
+def: "A zone of the lens cortex that lies immediately external to the lens nucleus and internal to the outer cortex of lens. It is composed of older, fully denucleated lens fibre cells whose lamellae remain largely intact but which are more compacted than those of the outer cortex." [PMID:10550792, PMID:20171212]
+comment: Equivalent to the 'deep cortex of lens' (cortex profundus) in FMA. The boundary with the lens nucleus is a continuous gradient of fibre-cell age and compaction but is reliably visible as an optical discontinuity on Scheimpflug/slit-lamp imaging.
+subset: added_by_HRA
+subset: human_reference_atlas
+synonym: "cortex profundus lentis" EXACT OMO:0003011 [FMA:280216]
+synonym: "deep cortex of lens" EXACT [FMA:280216]
+xref: FMA:280216
+is_a: UBERON:0034944 ! zone of organ
+relationship: composed_primarily_of CL:0011004 ! lens fiber cell
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0000389 ! lens cortex
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+relationship: surrounded_by UBERON:8930001 ! outer cortex of lens
+relationship: surrounds UBERON:0000390 ! lens nucleus
+property_value: dcterms-date "2026-05-25T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3713" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930001
+name: outer cortex of lens
+def: "A zone of the lens cortex that lies immediately beneath the lens capsule and epithelium and surrounds the inner cortex of lens. It is composed of the most recently differentiated lens fibre cells, added from the lens epithelium at the equator; it contains the remodelling and transition zones in which fibre cells lose their nuclei." [PMID:10550792, PMID:19357350]
+comment: Equivalent to the 'superficial cortex of lens' (cortex superficialis) in FMA. The outer cortex is the site of ongoing lens fibre cell maturation, including the remodelling zone (RZ) and transition zone (TZ) described by Lim et al. 2009 (PMID:19357350).
+subset: added_by_HRA
+subset: human_reference_atlas
+synonym: "cortex superficialis lentis" EXACT OMO:0003011 [FMA:280212]
+synonym: "superficial cortex of lens" EXACT [FMA:280212]
+xref: FMA:280212
+is_a: UBERON:0034944 ! zone of organ
+relationship: adjacent_to UBERON:0001804 ! capsule of lens
+relationship: adjacent_to UBERON:0005614 ! lens anterior epithelium
+relationship: composed_primarily_of CL:0011004 ! lens fiber cell
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0000389 ! lens cortex
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+relationship: surrounds UBERON:8930000 ! inner cortex of lens
+property_value: dcterms-date "2026-05-25T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3713" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930105
+name: kidney lymphatic vessel
+def: "A lymphatic vessel that is part of a kidney." [PMID:30923503]
+subset: added_by_HRA
+xref: CCF:ASCTB-TEMP_kidney-lymphatic-vessel
+intersection_of: UBERON:0001473 ! lymphatic vessel
+intersection_of: part_of UBERON:0002113 ! kidney
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3717" xsd:anyURI
+
+[Term]
+id: UBERON:8930106
+name: epithelium of tip of renal papilla
+def: "An epithelium that is part of the tip of a renal papilla, covering the papillary surface where it projects into the minor calyx and where the papillary collecting ducts open. It is a simple cuboidal-to-columnar epithelium, most of whose cells lack uroplakin expression; it grades into the urothelium that lines the renal pelvis." [PMID:32191559]
+subset: added_by_HRA
+synonym: "papillary tip epithelium" RELATED []
+xref: CCF:ASCTB-TEMP_papillary-tip-epithelium
+intersection_of: UBERON:0000483 ! epithelium
+intersection_of: part_of UBERON:0009095 ! tip of renal papilla
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3717" xsd:anyURI
+
+[Term]
+id: UBERON:8930191
+name: spleen connective tissue
+def: "A portion of connective tissue that is part of a spleen." [PMID:20126587, PMID:3310649]
+subset: added_by_HRA
+intersection_of: UBERON:0002384 ! connective tissue
+intersection_of: part_of UBERON:0002106 ! spleen
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930192
+name: inner mantle zone
+def: "A lymphoid tissue zone within the spleen B cell corona that is positioned adjacent to the germinal center and contains a heterogeneous population of B lymphocytes, including recently activated and transitional B cells." [doi:10.1111/imm.12469]
+subset: added_by_HRA
+xref: Wikipedia:Mantle_zone
+is_a: UBERON:0001744 ! lymphoid tissue
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0010421 ! spleen B cell corona
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930193
+name: inner periarterial lymphatic sheath of spleen
+def: "The central region of the periarterial lymphatic sheath of the spleen, immediately surrounding the central arteriole. It forms the thymus-dependent (T cell) area of the splenic white pulp, is largely devoid of reticulum cells, and contains interdigitating cells in close contact with T lymphocytes." [DOI:10.1002/ar.1092320103, DOI:10.1007/BF00217084, DOI:10.1007/BF00225103]
+comment: Inner/outer PALS subdivision is described in rat and mouse (Veerman & van Ewijk 1975, doi:10.1007/BF00225103). In adult human spleen the T-cell regions are discontinuous and lack rodent-type PALS architecture (van Krieken et al. 1985, doi:10.1111/j.1365-2559.1985.tb02841.x; Steiniger, Rüttinger & Barth 2003, doi:10.1177/002215540305100511); no inner/outer subdivision has been demonstrated in humans.
+subset: added_by_HRA
+synonym: "central PALS" EXACT [DOI:10.1007/BF00225103]
+synonym: "inner PALS" EXACT [DOI:10.1007/BF00217084]
+synonym: "inner periarterial lymphatic sheath" EXACT []
+is_a: UBERON:0000064 ! organ part
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0001960 ! periarterial lymphatic sheath
+relationship: present_in_taxon NCBITaxon:9989 ! Rodentia
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930194
+name: outer periarterial lymphatic sheath of spleen
+def: "The peripheral region of the periarterial lymphatic sheath of the spleen, surrounding the inner periarterial lymphatic sheath of spleen, in which reticulum cells are arranged in cylindrical shells. It contains both T and B lymphocytes and is a site of T-B cell interaction and of antigen-induced B cell proliferation and early plasmablast development, from where plasmablasts migrate towards the red pulp." [DOI:10.1007/BF00217084, DOI:10.1007/BF00221456, DOI:10.1007/BF00225103]
+comment: Inner/outer PALS subdivision is described in rat and mouse (Veerman & van Ewijk 1975, doi:10.1007/BF00225103). In adult human spleen the T-cell regions are discontinuous and lack rodent-type PALS architecture (van Krieken et al. 1985, doi:10.1111/j.1365-2559.1985.tb02841.x; Steiniger, Rüttinger & Barth 2003, doi:10.1177/002215540305100511); no inner/outer subdivision has been demonstrated in humans.
+subset: added_by_HRA
+synonym: "outer PALS" EXACT [DOI:10.1007/BF00217084, DOI:10.1007/BF00221456]
+synonym: "peripheral PALS" EXACT [DOI:10.1007/BF00225103]
+is_a: UBERON:0000064 ! organ part
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0001960 ! periarterial lymphatic sheath
+relationship: present_in_taxon NCBITaxon:9989 ! Rodentia
+relationship: surrounds UBERON:8930193 ! inner periarterial lymphatic sheath of spleen
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930195
+name: ring fiber
+def: "A circumferential reticular fiber that encircles a splenic sinusoid, forming part of the sinusoidal basement membrane and providing structural support to the vessel wall." [doi:10.1111/j.1365-2559.1986.tb02483.x, doi:10.2478/s11756-009-0193-5, PMID:15258183, PMID:2424311, PMID:6194184]
+subset: added_by_HRA
+synonym: "annular fiber" EXACT []
+is_a: UBERON:0006804 ! reticular tissue
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0003910 ! splenic sinusoid
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930196
+name: splenic red pulp stroma
+def: "The connective tissue framework of the red pulp of the spleen, consisting of reticular fibers and stromal cells that support the splenic cords and sinusoids." [doi:10.1002/eji.200425442, PMID:37007998]
+subset: added_by_HRA
+xref: Wikipedia:Red_pulp
+is_a: UBERON:0002384 ! connective tissue
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0001250 ! red pulp of spleen
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930197
+name: spleen subcapsular zone
+def: "An anatomical compartment that lies immediately beneath the fibrous capsule of the spleen containing supporting connective tissue, blood vessels, and early-arriving lymphocytes or immune cells before they migrate into the organ parenchyma." [doi:10.1111/j.1365-2249.2008.03734.x]
+subset: added_by_HRA
+is_a: UBERON:0000064 ! organ part
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0002106 ! spleen
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930198
+name: superficial mantle zone
+def: "A lymphoid tissue zone forming the outermost layer of the spleen B cell corona, distal to the germinal center, that predominantly harbors naive and small resting B lymphocytes." [doi:10.1111/imm.12469]
+subset: added_by_HRA
+xref: Wikipedia:Mantle_zone
+is_a: UBERON:0001744 ! lymphoid tissue
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0010421 ! spleen B cell corona
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
+
+[Term]
+id: UBERON:8930199
+name: white pulp lymphatic vessel
+def: "A lymphatic vessel that is part of the white pulp of the spleen." [doi:10.1369/jhc.4A6514.2005, PMID:16515224]
+subset: added_by_HRA
+xref: Wikipedia:White_pulp
+is_a: UBERON:0001473 ! lymphatic vessel
+relationship: dc-contributor https://orcid.org/0000-0002-2999-0103
+relationship: part_of UBERON:0001959 ! white pulp of spleen
+relationship: present_in_taxon NCBITaxon:9606 ! Homo sapiens
+property_value: dcterms-date "2026-05-26T00:00:00Z" xsd:dateTime
+property_value: term_tracker_item "https://github.com/obophenotype/uberon/pull/3722" xsd:anyURI
+created_by: dragon-ai-agent
 
 [Term]
 id: UBERON:9900101
