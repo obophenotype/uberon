@@ -123,151 +123,58 @@ uberon.owl: $(POSTPROCESS_SRC) $(POSTPROCESS_ADDITIONS)
 # All the following mirrors are needed, not for imports, but for
 # Uberon-specific pipelines (especially the composite-* stuff).
 # That's why they are not handled by the ODK-generated Makefile.
+ifeq ($(MIR),true)
 
-## ONTOLOGY: allen-dhba
-.PHONY: mirror-allen-dhba
-.PRECIOUS: $(MIRRORDIR)/allen-dhba.owl
-mirror-allen-dhba: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L https://github.com/brain-bican/developing_human_brain_atlas_ontology/raw/main/dhbao-base.owl --create-dirs -o $(MIRRORDIR)/allen-dhba-download.owl --retry 4 --max-time 200 && \
-		$(ROBOT) convert -i $(MIRRORDIR)/allen-dhba-download.owl -o $(TMPDIR)/$@.owl ; fi
+# Since ODK 1.7, a mirror is made in two steps: download-mirror-foo
+# downloads the source into $(TMPDIR)/download-mirror-foo.owl (only if it
+# changed), and $(MIRRORDIR)/foo.owl turns that into the mirror.
 
-## ONTOLOGY: allen-dmba
-.PHONY: mirror-allen-dmba
-.PRECIOUS: $(MIRRORDIR)/allen-dmba.owl
-mirror-allen-dmba: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L https://github.com/brain-bican/developing_mouse_brain_atlas_ontology/raw/main/dmbao-base.owl --create-dirs -o $(MIRRORDIR)/allen-dmba-download.owl --retry 4 --max-time 200 && \
-		$(ROBOT) convert -i $(MIRRORDIR)/allen-dmba-download.owl -o $(TMPDIR)/$@.owl ; fi
+# Mirrors downloaded from the OBO PURL namespace
+URIBASE_MIRRORS = caro ceph cteno emapa fbbt fbdv ma poro wbbt wbls xao zfa
 
-## ONTOLOGY: allen-hba
-.PHONY: mirror-allen-hba
-.PRECIOUS: $(MIRRORDIR)/allen-hba.owl
-mirror-allen-hba: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L https://github.com/brain-bican/human_brain_atlas_ontology/raw/main/hbao-base.owl --create-dirs -o $(MIRRORDIR)/allen-hba-download.owl --retry 4 --max-time 200 && \
-		$(ROBOT) convert -i $(MIRRORDIR)/allen-hba-download.owl -o $(TMPDIR)/$@.owl ; fi
+# Allen brain atlas ontologies
+ALLEN_MIRRORS = allen-dhba allen-dmba allen-hba allen-mba allen-pba
+ALLEN_URL_allen-dhba = https://github.com/brain-bican/developing_human_brain_atlas_ontology/raw/main/dhbao-base.owl
+ALLEN_URL_allen-dmba = https://github.com/brain-bican/developing_mouse_brain_atlas_ontology/raw/main/dmbao-base.owl
+ALLEN_URL_allen-hba =  https://github.com/brain-bican/human_brain_atlas_ontology/raw/main/hbao-base.owl
+ALLEN_URL_allen-mba =  https://github.com/brain-bican/mouse_brain_atlas_ontology/raw/main/mbao-base.owl
+ALLEN_URL_allen-pba =  https://github.com/brain-bican/primate_brain_atlas_ontology/raw/main/pbao-base.owl
 
-## ONTOLOGY: allen-mba
-.PHONY: mirror-allen-mba
-.PRECIOUS: $(MIRRORDIR)/allen-mba.owl
-mirror-allen-mba: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L https://github.com/brain-bican/mouse_brain_atlas_ontology/raw/main/mbao-base.owl --create-dirs -o $(MIRRORDIR)/allen-mba-download.owl --retry 4 --max-time 200 && \
-		$(ROBOT) convert -i $(MIRRORDIR)/allen-mba-download.owl -o $(TMPDIR)/$@.owl ; fi
+CUSTOM_MIRRORS = $(URIBASE_MIRRORS) $(ALLEN_MIRRORS) ehdaa2 sslso
 
-## ONTOLOGY: allen-pba
-.PHONY: mirror-allen-pba
-.PRECIOUS: $(MIRRORDIR)/allen-pba.owl
-mirror-allen-pba: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L https://github.com/brain-bican/primate_brain_atlas_ontology/raw/main/pbao-base.owl --create-dirs -o $(MIRRORDIR)/allen-pba-download.owl --retry 4 --max-time 200 && \
-		$(ROBOT) convert -i $(MIRRORDIR)/allen-pba-download.owl -o $(TMPDIR)/$@.owl ; fi
+.PHONY: $(foreach m,$(CUSTOM_MIRRORS),download-mirror-$(m))
 
-## ONTOLOGY: ceph
-.PHONY: mirror-ceph
-.PRECIOUS: $(MIRRORDIR)/ceph.owl
-mirror-ceph: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/ceph.owl --create-dirs -o $(MIRRORDIR)/ceph-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/ceph-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
+$(foreach m,$(URIBASE_MIRRORS),download-mirror-$(m)): download-mirror-%: | $(TMPDIR)
+	odk-helper download --output $(TMPDIR)/$@.owl \
+	                    --reference $(MIRRORDIR)/$*.owl \
+	                    --max-retry 4 \
+	                    $(URIBASE)/$*.owl
 
-## ONTOLOGY: cteno
-.PHONY: mirror-cteno
-.PRECIOUS: $(MIRRORDIR)/cteno.owl
-mirror-cteno: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/cteno.owl --create-dirs -o $(MIRRORDIR)/cteno-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/cteno-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
+$(foreach m,$(ALLEN_MIRRORS),download-mirror-$(m)): download-mirror-%: | $(TMPDIR)
+	odk-helper download --output $(TMPDIR)/$@.owl \
+	                    --reference $(MIRRORDIR)/$*.owl \
+	                    --max-retry 4 \
+	                    $(ALLEN_URL_$*)
 
-## ONTOLOGY: ehdaa2
-.PHONY: mirror-ehdaa2
-.PRECIOUS: $(MIRRORDIR)/ehdaa2.owl
-mirror-ehdaa2: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then $(ROBOT) convert -I https://raw.githubusercontent.com/cmungall/human-developmental-anatomy-ontology/uberon/src/ontology/ehdaa2-edit.obo -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
+download-mirror-sslso: | $(TMPDIR)
+	odk-helper download --output $(TMPDIR)/$@.owl \
+	                    --reference $(MIRRORDIR)/sslso.owl \
+	                    --max-retry 4 \
+	                    https://github.com/obophenotype/developmental-stage-ontologies/releases/latest/download/life-stages-base.owl
 
-## ONTOLOGY: emapa
-.PHONY: mirror-emapa
-.PRECIOUS: $(MIRRORDIR)/emapa.owl
-mirror-emapa: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/emapa.owl --create-dirs -o $(MIRRORDIR)/emapa-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/emapa-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
+# EHDAA2 is read straight from the OBO edit file of a fork.
+download-mirror-ehdaa2: | $(TMPDIR)
+	$(ROBOT) convert -I https://raw.githubusercontent.com/cmungall/human-developmental-anatomy-ontology/uberon/src/ontology/ehdaa2-edit.obo \
+	         --format ofn --output $(TMPDIR)/$@.owl
 
-## ONTOLOGY: fbbt
-.PHONY: mirror-fbbt
-.PRECIOUS: $(MIRRORDIR)/fbbt.owl
-mirror-fbbt: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/fbbt.owl --create-dirs -o $(MIRRORDIR)/fbbt-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/fbbt-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
+$(foreach m,$(CUSTOM_MIRRORS),$(MIRRORDIR)/$(m).owl): $(MIRRORDIR)/%.owl: download-mirror-% | $(MIRRORDIR)
+	@if [ -f $(TMPDIR)/download-mirror-$*.owl ]; then \
+	        $(ROBOT) convert --input $(TMPDIR)/download-mirror-$*.owl \
+	                 --format ofn --output $@ ; \
+	fi
+.PRECIOUS: $(foreach m,$(CUSTOM_MIRRORS),$(MIRRORDIR)/$(m).owl)
 
-## ONTOLOGY: fbdv
-.PHONY: mirror-fbdv
-.PRECIOUS: $(MIRRORDIR)/fbdv.owl
-mirror-fbdv: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/fbdv.owl --create-dirs -o $(MIRRORDIR)/fbdv-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/fbdv-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
-
-## ONTOLOGY: ma
-.PHONY: mirror-ma
-.PRECIOUS: $(MIRRORDIR)/ma.owl
-mirror-ma: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/ma.owl --create-dirs -o $(MIRRORDIR)/ma-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/ma-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
-
-## ONTOLOGY: poro
-.PHONY: mirror-poro
-.PRECIOUS: $(MIRRORDIR)/poro.owl
-mirror-poro: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/poro.owl --create-dirs -o $(MIRRORDIR)/poro-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/poro-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
-
-## ONTOLOGY: wbbt
-.PHONY: mirror-wbbt
-.PRECIOUS: $(MIRRORDIR)/wbbt.owl
-mirror-wbbt: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/wbbt.owl --create-dirs -o $(MIRRORDIR)/wbbt-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/wbbt-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
-
-## ONTOLOGY: wbls
-.PHONY: mirror-wbls
-.PRECIOUS: $(MIRRORDIR)/wbls.owl
-mirror-wbls: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/wbls.owl --create-dirs -o $(MIRRORDIR)/wbls-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/wbls-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
-
-## ONTOLOGY: xao
-.PHONY: mirror-xao
-.PRECIOUS: $(MIRRORDIR)/xao.owl
-mirror-xao: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/xao.owl --create-dirs -o $(MIRRORDIR)/xao-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/xao-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
-
-## ONTOLOGY: zfa
-.PHONY: mirror-zfa
-.PRECIOUS: $(MIRRORDIR)/zfa.owl
-mirror-zfa: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/zfa.owl --create-dirs -o $(MIRRORDIR)/zfa-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/zfa-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
-
-## ONTOLOGY: caro
-.PHONY: mirror-caro
-.PRECIOUS: $(MIRRORDIR)/caro.owl
-mirror-caro: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L $(URIBASE)/caro.owl --create-dirs -o $(MIRRORDIR)/caro-download.owl --retry 4 --max-time 200 &&\
-		$(ROBOT) convert -i $(MIRRORDIR)/caro-download.owl -o $@.tmp.owl &&\
-		mv $@.tmp.owl $(TMPDIR)/$@.owl; fi
-
-## ONTOLOGY: sslso
-.PHONY: mirror-sslso
-.PRECIOUS: $(MIRRORDIR)/life-sslso.owl
-mirror-sslso: | $(TMPDIR)
-	if [ $(MIR) = true ] && [ $(IMP) = true ]; then curl -L https://github.com/obophenotype/developmental-stage-ontologies/releases/latest/download/life-stages-base.owl --create-dirs -o $(TMPDIR)/life-stages-download.owl --retry 4 --max-time 200 && \
-		$(ROBOT) convert -i $(TMPDIR)/life-stages-download.owl -o $(TMPDIR)/$@.owl; fi
+endif # MIR=true
 
 
 # ----------------------------------------

@@ -8,6 +8,7 @@ report_fail_on: None
 use_dosdps: TRUE
 use_mappings: True
 manage_import_declarations: false
+public_release: github
 export_formats:
   - owl
   - obo
@@ -52,7 +53,7 @@ import_group:
       make_base: TRUE
       mirror_from: https://raw.githubusercontent.com/obophenotype/pro_obo_slim/master/pr_slim.owl
     - id: cl
-      use_base: TRUE
+      use_variant: base
     - id: go
       make_base: TRUE
       mirror_from: http://purl.obolibrary.org/obo/go/go-base.owl
@@ -61,16 +62,16 @@ import_group:
         - http://purl.obolibrary.org/obo/GOREL_
         - http://purl.obolibrary.org/obo/GOCHE_
     - id: envo 
-      use_base: TRUE 
+      use_variant: base
     - id: ro
-      use_base: TRUE
+      use_variant: base
     - id: bspo
-      use_base: TRUE
+      use_variant: base
     - id: chebi
       make_base: TRUE
       mirror_from: http://purl.obolibrary.org/obo/upheno/chebi_slim.owl
     - id: pato
-      use_base: TRUE
+      use_variant: base
     - id: bfo
     - id: cob
       mirror_from: http://purl.obolibrary.org/obo/cob/cob-root.owl
@@ -79,7 +80,7 @@ import_group:
     - id: ncbitaxondisjoints
       mirror_from: http://purl.obolibrary.org/obo/ncbitaxon/subsets/taxslim-disjoint-over-in-taxon.owl
     - id: nbo
-      use_base: TRUE
+      use_variant: base
     - id: orcidio
       mirror_from: https://w3id.org/orcidio/orcidio.owl
       base_iris:
@@ -134,29 +135,29 @@ sssom_mappingset_group:
     - id: import-corrections
       maintenance: manual
 robot_java_args: '-Xmx20G'
-robot_plugins:
+robot:
   plugins:
     - name: uberon
       mirror_from: https://github.com/obophenotype/uberon-robot-plugin/releases/download/uberon-robot-plugin-0.5.1/uberon.jar
-robot_report:
-  release_reports: False
-  fail_on: ERROR
-  use_labels: False
-  custom_profile: True
-  report_on:
-    - edit
-  custom_sparql_checks:
-    - equivalent-classes
-    - owldef-self-reference
-    - illegal-annotation-property
-    - taxon-range
-    - orcid-contributor
-    - obsolete-replaced_by
-    - xrefs-mesh-pattern
-    - label-synonym-polysemy
-    - id-format
-  custom_sparql_exports:
-    - basic-report
+  report:
+    release_reports: False
+    fail_on: ERROR
+    use_labels: False
+    custom_profile: True
+    report_on:
+      - edit
+    custom_sparql_checks:
+      - equivalent-classes
+      - owldef-self-reference
+      - illegal-annotation-property
+      - taxon-range
+      - orcid-contributor
+      - obsolete-replaced_by
+      - xrefs-mesh-pattern
+      - label-synonym-polysemy
+      - id-format
+    custom_sparql_exports:
+      - basic-report
 owltools_memory: '20G'
 create_obo_metadata: FALSE
 documentation:
