@@ -91,7 +91,8 @@ jobs:
 
       - name: Install Python tools
         run: |
-          uv venv
+          # aurelian requires onnxruntime<=1.19.0, which has no wheels for Python >3.12
+          uv venv --python 3.12
           . .venv/bin/activate
           uv pip install aurelian "wrapt>=1.17.2"
           echo "${{ github.workspace }}/.venv/bin" >> "$GITHUB_PATH"
