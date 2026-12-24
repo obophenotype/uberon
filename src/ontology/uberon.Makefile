@@ -1144,6 +1144,12 @@ $(MAPPINGDIR)/uberon.sssom.tsv: $(MAPPINGDIR)/uberon-local.sssom.tsv \
 		  --rule 'subject==UBERON:* -> include()' \
 		  --output $@
 
+# validate_mappings (part of make test since ODK 1.7) checks the sets
+# without building them. These two are generated and git-ignored, so
+# they have to be built first.
+validate-sssom-uberon-local: $(MAPPINGDIR)/uberon-local.sssom.tsv
+validate-sssom-uberon: $(MAPPINGDIR)/uberon.sssom.tsv
+
 # Remote mapping sets
 # -------------------
 
