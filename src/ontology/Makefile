@@ -12,7 +12,7 @@
 
 
 # Fingerprint of the configuration file when this Makefile was last generated
-CONFIG_HASH               = deecd5c99c4a8fc3800e678b6fa12780145e199d2ca135add5bfa189eeeacb87
+CONFIG_HASH               = 14578218e4813f1a5fa2e0b498b8164f47ce1d055969df7bb673e2325f5b5f42
 
 # ----------------------------------------
 # Common variables
@@ -255,11 +255,19 @@ all_reports: custom_reports robot_reports
 $(REPORTDIR)/%-obo-report.tsv: % | $(REPORTDIR)
 	$(ROBOT) report --input $< $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
 	                --fail-on $(REPORT_FAIL_ON) \
+	                --base-iri http://purl.obolibrary.org/obo/UBERON_ \
+	                --base-iri http://purl.obolibrary.org/obo/uberon# \
+	                --base-iri http://purl.obolibrary.org/obo/UBPROP_ \
+	                --base-iri http://purl.obolibrary.org/obo/uberon/core# \
 	                --print 5 --output $@
 
 $(REPORTDIR)/$(SRC)-obo-report.tsv: $(SRCMERGED) | $(REPORTDIR)
 	$(ROBOT) report --input $< $(REPORT_LABEL) $(REPORT_PROFILE_OPTS) \
 	                --fail-on $(REPORT_FAIL_ON) \
+	                --base-iri http://purl.obolibrary.org/obo/UBERON_ \
+	                --base-iri http://purl.obolibrary.org/obo/uberon# \
+	                --base-iri http://purl.obolibrary.org/obo/UBPROP_ \
+	                --base-iri http://purl.obolibrary.org/obo/uberon/core# \
 	                --print 5 --output $@
 
 check_for_robot_updates:
