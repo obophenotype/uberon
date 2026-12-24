@@ -65,7 +65,7 @@ jobs:
   classify_branch:
     needs: check
     runs-on: ubuntu-latest
-    container: obolibrary/odkfull:v1.6
+    container: obolibrary/odkfull:v1.7
     steps:
       - uses: actions/checkout@v6
         with:
@@ -95,7 +95,7 @@ jobs:
   classify_main:
     needs: check
     runs-on: ubuntu-latest
-    container: obolibrary/odkfull:v1.6
+    container: obolibrary/odkfull:v1.7
     steps:
       - uses: actions/checkout@v6
         with:
@@ -113,7 +113,7 @@ jobs:
   diff_classification:
     needs: [classify_branch, classify_main]
     runs-on: ubuntu-latest
-    container: obolibrary/odkfull:v1.6
+    container: obolibrary/odkfull:v1.7
     steps:
       - uses: actions/checkout@v6
         with:
