@@ -28839,7 +28839,6 @@ subset: uberon_slim
 subset: vertebrate_core
 synonym: "lower part of mouth" RELATED []
 synonym: "mandibular part of mouth" EXACT [FMA:59398]
-synonym: "mandibular region" RELATED [NominaAnatomicaVeterinaria:2017]
 synonym: "mandibular series" RELATED []
 xref: AAO:0000272
 xref: EFO:0003660
@@ -107818,7 +107817,6 @@ def: "The occiput is the anatomical term for the posterior (back) portion of the
 synonym: "occiput" RELATED [FMA:46479]
 synonym: "occiput cranii" RELATED OMO:0003011 [Wikipedia:Occiput]
 synonym: "occiput surface" EXACT [FMA:46479]
-synonym: "poll" RELATED [ISBN:9780702074639]
 synonym: "regio occipitalis (capitis)" EXACT [FMA:46479]
 xref: FMA:46479
 xref: galen:Occiput
@@ -117690,7 +117688,6 @@ name: mandible angular process
 def: "A process which protrudes from the ventral caudal angle of the mandible, and acts as the attachment of the digastric muscle." [http://medical-dictionary.thefreedictionary.com/mandibular+angular+process]
 subset: pheno_slim
 synonym: "angle of mandible" RELATED [FMA:59459]
-synonym: "angular process of mandible" EXACT [NominaAnatomicaVeterinaria:2017]
 synonym: "mandibular angle" RELATED [MA:0002873]
 xref: FMA:294636
 xref: MA:0002873
@@ -155245,7 +155242,6 @@ id: UBERON:0013447
 name: sagittal crest of skull
 def: "A ridge of bone running lengthwise along the midline of the top of the skull of many mammalian and reptilian skulls and serves as an attachment site for the temporailis muscle[WP,modified]." [Wikipedia:Sagittal_crest]
 synonym: "crista sagittalis externa" EXACT []
-synonym: "external sagittal crest" EXACT [doi:10.4322/jms.100916]
 synonym: "sagittal crest" BROAD []
 synonym: "sagittal ridge" RELATED []
 xref: Wikipedia:Sagittal_crest
@@ -155254,9 +155250,7 @@ relationship: part_of UBERON:0003113 ! dermatocranium
 property_value: depiction "https://upload.wikimedia.org/wikipedia/commons/4/43/Paranthropus_aethiopicus.JPG" xsd:anyURI
 property_value: external_ontology_notes "Compare with: AAO:0000384 parasagittal crest (UBERON:0013402)" xsd:string {external_ontology="AAO"}
 property_value: function_notes "The sagittal crest serves primarily for attachment of the temporalis muscle, which is one of the main chewing muscles" xsd:string
-property_value: taxon_notes "In the dromedary the external sagittal crest is prominent in adults; in the youngest animals a large parietal planum takes its place." xsd:string {source="doi:10.4322/jms.100916", taxon="NCBITaxon:9838"}
 property_value: taxon_notes "Skulls of some dinosaur species, including tyrannosaurs, possessed well developed sagittal crests. Among mammals, dogs, cats, lions, and many other carnivores have sagittal crests, as do some leaf eaters, including tapirs and some apes. Sagittal crests are found in robust great apes, and some early hominins. Prominent sagittal crests are found among male gorillas and orangutans, and do occur but only rarely in male chimpanzees such as Bili Apes" xsd:string
-property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3846" xsd:anyURI
 
 [Term]
 id: UBERON:0013448
@@ -156589,7 +156583,6 @@ intersection_of: part_of UBERON:5006052 ! digit 5 plus metapodial segment
 id: UBERON:0013586
 name: fused metapodial bones 3 and 4
 def: "An element formed from the fusion of metapodium 3 and metapodium 4 (i.e. either metatarsals 3 and 4 or metacarpals 3 and 4)." [http://orcid.org/0000-0001-7920-5321]
-synonym: "cannon bone" RELATED [ISBN:9780702074639]
 synonym: "fused metapodials 3/4" EXACT []
 synonym: "metapodial 3+4" RELATED []
 synonym: "os metapodiale III et IV" EXACT OMO:0003011 []
@@ -157189,14 +157182,13 @@ relationship: part_of UBERON:0000165 ! mouth
 [Term]
 id: UBERON:0013657
 name: hump
-def: "A mound on the dorsum of camels that stores fat and changes in size and firmness with the nutritional condition of the animal. Dromedaries have one hump and Bactrian camels have two." [doi:10.1016/B978-0-12-805306-5.00007-9, ISBN:0174480199, PMID:20608925]
+def: "A fatty deposit found on the back of camels." [ISBN:0174480199]
 synonym: "camel hump" EXACT []
 synonym: "CamelHump" EXACT []
 is_a: UBERON:0000481 ! multi-tissue structure
 relationship: has_part UBERON:0001013 ! adipose tissue
 relationship: in_taxon NCBITaxon:9836 ! Camelus
 relationship: part_of UBERON:0001137 ! dorsum
-property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3846" xsd:anyURI
 
 [Term]
 id: UBERON:0013658
@@ -189774,7 +189766,6 @@ id: UBERON:1000019
 name: top of head
 def: "The top of the head." [https://github.com/obophenotype/uberon/issues/34, UBERON:EJS]
 subset: phenotype_rcn
-synonym: "crown of head" EXACT [ISBN:9780702074639]
 synonym: "vertex" RELATED [FMA:46484]
 synonym: "vertex of head" EXACT [FMA:46484]
 xref: FMA:46484
@@ -220304,47 +220295,6 @@ is_a: UBERON:0016852 ! skin scent gland
 relationship: dc-contributor https://orcid.org/0009-0008-5265-7799
 relationship: in_taxon NCBITaxon:9836 ! Camelus
 relationship: part_of UBERON:0001417 ! skin of neck
-property_value: dcterms-date "2026-12-27T00:00:00Z" xsd:dateTime
-property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3846" xsd:anyURI
-
-[Term]
-id: UBERON:7000003
-name: dental pad
-def: "A pad of thickened oral mucosa on the rostral part of the upper jaw, in place of absent upper incisor teeth and opposite the lower incisors." [doi:10.1016/B978-0-12-805306-5.00007-9, ISBN:9780702074639, NominaAnatomicaVeterinaria:2017]
-synonym: "pulvinus dentalis" EXACT OMO:0003011 [NominaAnatomicaVeterinaria:2017]
-is_a: UBERON:0000344 ! mucosa
-relationship: dc-contributor https://orcid.org/0009-0008-5265-7799
-relationship: in_taxon NCBITaxon:91561 ! Artiodactyla
-relationship: part_of UBERON:0001709 ! upper jaw region
-relationship: part_of UBERON:0003729 ! mouth mucosa
-relationship: present_in_taxon NCBITaxon:9835 ! Camelidae
-relationship: present_in_taxon NCBITaxon:9845 ! Ruminantia
-property_value: dcterms-date "2026-12-27T00:00:00Z" xsd:dateTime
-property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3846" xsd:anyURI
-
-[Term]
-id: UBERON:7000004
-name: base of tail
-def: "The proximal part of the tail, where the tail joins the trunk." [ISBN:9780702074639, NominaAnatomicaVeterinaria:2017]
-synonym: "radix caudae" EXACT OMO:0003011 [NominaAnatomicaVeterinaria:2017]
-synonym: "root of tail" EXACT [ISBN:9780702074639]
-synonym: "tail base" EXACT []
-synonym: "tail root" EXACT []
-is_a: UBERON:0011676 ! subdivision of organism along main body axis
-relationship: dc-contributor https://orcid.org/0009-0008-5265-7799
-relationship: part_of UBERON:0007812 ! post-anal tail
-property_value: dcterms-date "2026-12-27T00:00:00Z" xsd:dateTime
-property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3846" xsd:anyURI
-
-[Term]
-id: UBERON:7000005
-name: collection of hairs on neck
-def: "A collection of hairs that is part of a neck." [https://github.com/obophenotype/uberon/issues/3846]
-synonym: "neck coat" RELATED []
-intersection_of: UBERON:0010164 ! collection of hairs
-intersection_of: part_of UBERON:0000974 ! neck
-relationship: composed_primarily_of UBERON:0037458 ! hair of neck
-relationship: dc-contributor https://orcid.org/0009-0008-5265-7799
 property_value: dcterms-date "2026-12-27T00:00:00Z" xsd:dateTime
 property_value: term_tracker_item "https://github.com/obophenotype/uberon/issues/3846" xsd:anyURI
 
